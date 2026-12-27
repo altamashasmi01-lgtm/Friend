@@ -32,16 +32,9 @@ jobs:
             esac
             echo "Restored app/google-services.json from GitHub Secret (GOOGLE_SERVICES_JSON)."
           else
-            cat << 'EOF' >> "$GITHUB_STEP_SUMMARY"
-### Missing Firebase Config (`app/google-services.json`)
-AI Studio skipped `app/google-services.json` when pushing to GitHub.
-
-Fix (pick either one):
-1. **GitHub Secret (recommended):** Repo Settings -> Secrets and variables -> Actions -> New repository secret -> Name: `GOOGLE_SERVICES_JSON`, Value: paste contents of `app/google-services.json` from AI Studio.
-2. **Direct upload:** Add the file `app/google-services.json` directly into the `app/` folder in your GitHub repo.
-
-Then re-run this workflow from the **Actions** tab!
-EOF
+            echo "### Missing Firebase Config (app/google-services.json)" >> "$GITHUB_STEP_SUMMARY"
+            echo "AI Studio skipped app/google-services.json when pushing to GitHub." >> "$GITHUB_STEP_SUMMARY"
+            echo "Fix: add GOOGLE_SERVICES_JSON in GitHub Secrets OR upload app/google-services.json to the repo, then re-run Actions." >> "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
 
