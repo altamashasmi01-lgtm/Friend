@@ -173,6 +173,30 @@ data class QuizQuestion(
     fun text(lang: AppLanguage): String = if (lang == AppLanguage.HI) questionHi else questionEn
     fun options(lang: AppLanguage): List<String> = if (lang == AppLanguage.HI) optionsHi else optionsEn
     fun explanation(lang: AppLanguage): String = if (lang == AppLanguage.HI) explanationHi else explanationEn
+
+    fun withBalancedShuffledOptions(
+        targetCorrectIndex: Int,
+        random: kotlin.random.Random
+    ): QuizQuestion {
+        if (optionsEn.size != 4 || optionsHi.size != 4 || correctIndex !in 0..3 || targetCorrectIndex !in 0..3) {
+            return this
+        }
+        val wrongIndices = (0..3).filter { it != correctIndex }.shuffled(random)
+        val newToOld = IntArray(4)
+        var wrongCursor = 0
+        for (newIdx in 0..3) {
+            newToOld[newIdx] = if (newIdx == targetCorrectIndex) {
+                correctIndex
+            } else {
+                wrongIndices[wrongCursor++]
+            }
+        }
+        return copy(
+            optionsEn = newToOld.map { optionsEn[it] },
+            optionsHi = newToOld.map { optionsHi[it] },
+            correctIndex = targetCorrectIndex
+        )
+    }
 }
 
 @Keep

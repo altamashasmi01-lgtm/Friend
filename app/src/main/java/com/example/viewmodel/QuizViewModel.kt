@@ -307,7 +307,7 @@ class QuizViewModel(
                 .collect { aiMap ->
                     syncedAiQuestions = aiMap
                     val room = _uiState.value.activeRoom ?: return@collect
-                    val resolved = questionBank.resolveQuestions(room.questionIds, syncedAiQuestions)
+                    val resolved = questionBank.resolveQuestions(room.questionIds, syncedAiQuestions, room.roomCode, room.roundNumber)
                     _uiState.update { it.copy(activeQuestions = resolved) }
                 }
         }
@@ -353,7 +353,7 @@ class QuizViewModel(
                         }
                         return@collect
                     }
-                    val resolvedQuestions = questionBank.resolveQuestions(room.questionIds, syncedAiQuestions)
+                    val resolvedQuestions = questionBank.resolveQuestions(room.questionIds, syncedAiQuestions, room.roomCode, room.roundNumber)
                     val targetScreen = when (room.statusEnum()) {
                         RoomStatus.LOBBY -> AppScreen.LOBBY
                         RoomStatus.PLAYING, RoomStatus.REVEAL -> AppScreen.GAME

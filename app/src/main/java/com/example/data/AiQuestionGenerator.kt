@@ -136,7 +136,8 @@ class AiQuestionGenerator {
             - Every question must be entertaining for a group of Indian friends aged 18-35.
             - Provide natural, accurate English AND natural Hindi (Devanagari script).
             - Each question has exactly 4 plausible, distinct options in English and 4 matching options in Hindi in the SAME order.
-            - correctIndex must be 0, 1, 2, or 3 and unambiguously correct.
+            - Never use positional options like "All of the above", "None of the above", or "Both A and B", and never refer to option letters in explanations.
+            - Vary correctIndex across 0, 1, 2, and 3 (never default to 0) and ensure it is unambiguously correct.
             - Balance difficulty: 4 easy/fun, 4 medium, 2 clever/surprising.
             - Give a crisp 1-line explanation in both English and Hindi.
         """.trimIndent()
@@ -191,7 +192,13 @@ class AiQuestionGenerator {
         if (parsed.size < count.coerceAtMost(5)) {
             return Result.failure(IllegalStateException("AI generated too few valid questions (${parsed.size}). Please try again."))
         }
-        Result.success(parsed.take(count))
+        val selected = parsed.take(count)
+        val rng = Random(System.nanoTime() xor System.currentTimeMillis())
+        val targetSlots = List(selected.size) { it % 4 }.shuffled(rng)
+        val balanced = selected.mapIndexed { idx, q ->
+            q.withBalancedShuffledOptions(targetSlots[idx], rng)
+        }
+        Result.success(balanced)
     } catch (e: TimeoutCancellationException) {
         Log.e(AI_TAG, "AI question generation timed out after fallback", e)
         Result.failure(Exception("AI took too long to generate questions. Check internet and retry or play Classic."))

@@ -99,6 +99,34 @@ class QuestionBank(context: Context) {
         }
     }
 
-    fun resolveQuestions(ids: List<String>, syncedAiQuestions: Map<String, QuizQuestion> = emptyMap()): List<QuizQuestion> =
-        ids.mapNotNull { id -> syncedAiQuestions[id] ?: allQuestionsById[id] }
+    fun resolveQuestions(
+        ids: List<String>,
+        syncedAiQuestions: Map<String, QuizQuestion> = emptyMap(),
+        roomCode: String = "",
+        roundNumber: Int = 1
+    ): List<QuizQuestion> {
+        val raw = ids.mapNotNull { id -> syncedAiQuestions[id] ?: allQuestionsById[id] }
+        if (roomCode.isBlank() || raw.isEmpty()) return raw
+
+        val batchRng = kotlin.random.Random(stableSeed("$roomCode:$roundNumber"))
+        val targetSlots = List(raw.size) { it % 4 }.shuffled(batchRng)
+
+        return raw.mapIndexed { idx, q ->
+            if (q.id in syncedAiQuestions) {
+                q
+            } else {
+                val qRng = kotlin.random.Random(stableSeed("$roomCode:$roundNumber:${q.id}"))
+                q.withBalancedShuffledOptions(targetSlots[idx], qRng)
+            }
+        }
+    }
+
+    private fun stableSeed(key: String): Long {
+        var hash = -3750763034362895579L
+        for (ch in key) {
+            hash = hash xor ch.code.toLong()
+            hash *= 1099511628211L
+        }
+        return hash
+    }
 }
