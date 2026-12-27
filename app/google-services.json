@@ -1,0 +1,100 @@
+{
+  "project_info": {
+    "project_number": "234349050947",
+    "project_id": "gen-lang-client-0786189322",
+    "storage_bucket": "gen-lang-client-0786189322.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:234349050947:android:4e8bb470f661c19768e8f6",
+        "android_client_info": {
+          "package_name": "com.aistudio.adhyayan.kvrpxq"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "234349050947-daiqlf6e4hnvje08a9l5q9sdvpqa5tb2.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.adhyayan.kvrpxq",
+            "certificate_hash": "58182e33db3294fe29e2ef9e21aa4bda40459b22"
+          }
+        },
+        {
+          "client_id": "234349050947-ela8o3h7rg5ai6u51632cd4ds4nqec4n.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.adhyayan.kvrpxq",
+            "certificate_hash": "2e81efff157896ca2ead934e5cb0ef52636a1fe2"
+          }
+        },
+        {
+          "client_id": "234349050947-n3fhlu5kpujtq7dtb6mrkpnpld7i3bio.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.adhyayan.kvrpxq",
+            "certificate_hash": "8f844c1903034cc3436e99bdf3b91f2f3e3f57ae"
+          }
+        },
+        {
+          "client_id": "234349050947-ogq0qsh6egur6e8fg7uvd7hr7hlkit7h.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDR7MineDb6RrDT8BPhYtRTE0voMZIotlI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "234349050947-ogq0qsh6egur6e8fg7uvd7hr7hlkit7h.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:234349050947:android:1a8073a1c022a6ca68e8f6",
+        "android_client_info": {
+          "package_name": "com.aistudio.teamquiz.kxqvmr"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "234349050947-ikj6mij1o2im1e8vtva7dnvmbddvq7o6.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.teamquiz.kxqvmr",
+            "certificate_hash": "64dc6bddd7f1c06fa6d18d7d04ca9fa731574410"
+          }
+        },
+        {
+          "client_id": "234349050947-ogq0qsh6egur6e8fg7uvd7hr7hlkit7h.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDR7MineDb6RrDT8BPhYtRTE0voMZIotlI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "234349050947-ogq0qsh6egur6e8fg7uvd7hr7hlkit7h.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
