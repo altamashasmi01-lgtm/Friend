@@ -19,20 +19,45 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - name: Accept Android SDK licenses
+      - name: Set up Android SDK & install API 37.0
         run: |
-          if [ -n "$ANDROID_HOME" ] && [ -x "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" ]; then
-            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+          SDK_ROOT="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          if [ -z "$SDK_ROOT" ]; then
+            echo "ERROR: ANDROID_HOME is not set" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
           fi
+          SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            echo "Downloading Android command-line tools..."
+            curl -fsSL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o /tmp/cmdtools.zip
+            mkdir -p "$SDK_ROOT/cmdline-tools"
+            rm -rf "$SDK_ROOT/cmdline-tools/latest" /tmp/cmdtools_unpack
+            unzip -q /tmp/cmdtools.zip -d /tmp/cmdtools_unpack
+            mv /tmp/cmdtools_unpack/cmdline-tools "$SDK_ROOT/cmdline-tools/latest"
+            rm -rf /tmp/cmdtools.zip /tmp/cmdtools_unpack
+          fi
+          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+          "$SDKMANAGER" --install "platform-tools" "platforms;android-37.0" "build-tools;37.0.0" \
+            || "$SDKMANAGER" --install "platform-tools" "platforms;android-37" "build-tools;37.0.0" \
+            || true
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
 
-      - name: Set up Gradle
+      - name: Set up Gradle 9.3.1
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.3.1"
 
-      - name: Restore debug keystore
+      - name: Prepare debug keystore
+        env:
+          KEYSTORE_SECRET: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
         run: |
-          if [ -f debug.keystore.base64 ]; then
+          if [ -n "$KEYSTORE_SECRET" ]; then
+            printf '%s' "$KEYSTORE_SECRET" | tr -d '\r\n' | base64 --decode > debug.keystore
+            echo "Keystore source: GitHub Secret (DEBUG_KEYSTORE_BASE64)" >> "$GITHUB_STEP_SUMMARY"
+          elif [ -f debug.keystore.base64 ]; then
             tr -d '\r\n' < debug.keystore.base64 | base64 --decode > debug.keystore
-            echo "Restored debug.keystore from debug.keystore.base64"
+            echo "Keystore source: debug.keystore.base64" >> "$GITHUB_STEP_SUMMARY"
           elif [ ! -f debug.keystore ]; then
             keytool -genkeypair -v \
               -keystore debug.keystore \
@@ -43,11 +68,8 @@ jobs:
               -keysize 2048 \
               -validity 10000 \
               -dname "CN=Android Debug,O=Android,C=US"
-            echo "Generated fallback debug.keystore"
+            echo "Keystore source: Fallback generated (add this SHA-1 to Firebase Console for Google Sign-In!)" >> "$GITHUB_STEP_SUMMARY"
           fi
-
-      - name: Record keystore SHA fingerprints
-        run: |
           {
             echo "### Signing Keystore Fingerprints"
             echo '```'
@@ -55,11 +77,27 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Make gradlew executable
-        run: chmod +x gradlew
-
       - name: Build Debug APK
-        run: ./gradlew :app:assembleDebug --stacktrace
+        id: build
+        run: |
+          set -o pipefail
+          if [ -f gradle/wrapper/gradle-wrapper.jar ] && [ -f gradlew ]; then
+            chmod +x gradlew
+            BUILD_CMD="./gradlew"
+            echo "Using ./gradlew wrapper"
+          else
+            BUILD_CMD="gradle"
+            echo "gradle-wrapper.jar not found in repo — using preinstalled Gradle 9.3.1"
+          fi
+          if ! $BUILD_CMD :app:assembleDebug --no-configuration-cache --stacktrace 2>&1 | tee /tmp/gradle-build.log; then
+            {
+              echo "### Build Failed — Error Details"
+              echo '```'
+              tail -n 60 /tmp/gradle-build.log
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
 
       - name: Rename APK for easy install
         run: |
