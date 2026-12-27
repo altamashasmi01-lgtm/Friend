@@ -100,9 +100,17 @@ jobs:
             keytool -list -v -keystore debug.keystore -storepass android -alias androiddebugkey | grep -E "SHA1:|SHA256:" || true
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+          rm -f my-upload-key.jks
+          keytool -importkeystore -noprompt \
+            -srckeystore debug.keystore -srcstorepass android -srcalias androiddebugkey -srckeypass android \
+            -destkeystore my-upload-key.jks -deststorepass android -destkeypass android -destalias upload
 
-      - name: Build Debug APK
+      - name: Build Release APK
         id: build
+        env:
+          KEYSTORE_PATH: ${{ github.workspace }}/my-upload-key.jks
+          STORE_PASSWORD: android
+          KEY_PASSWORD: android
         run: |
           set -o pipefail
           if [ -f gradle/wrapper/gradle-wrapper.jar ] && [ -f gradlew ]; then
@@ -111,23 +119,19 @@ jobs:
           else
             BUILD_CMD="gradle"
           fi
-          if ! $BUILD_CMD :app:assembleDebug --no-configuration-cache 2>&1 | tee /tmp/gradle-build.log; then
-            {
-              echo "### Build Failed — Exact Reason"
-              echo '```'
-              tail -n 45 /tmp/gradle-build.log
-              echo '```'
-            } >> "$GITHUB_STEP_SUMMARY"
+          if ! $BUILD_CMD :app:assembleRelease --no-configuration-cache 2>&1 | tee /tmp/gradle-build.log; then
+            echo "### Build Failed — Exact Reason" >> "$GITHUB_STEP_SUMMARY"
+            tail -n 45 /tmp/gradle-build.log >> "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
 
       - name: Rename APK for easy install
         run: |
-          cp app/build/outputs/apk/debug/app-debug.apk TeamQuiz-debug.apk
+          cp app/build/outputs/apk/release/app-release.apk TeamQuiz.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: TeamQuiz-debug-apk
-          path: TeamQuiz-debug.apk
+          name: TeamQuiz-APK
+          path: TeamQuiz.apk
           retention-days: 30

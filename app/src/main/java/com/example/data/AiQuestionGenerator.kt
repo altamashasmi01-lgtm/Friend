@@ -199,13 +199,14 @@ class AiQuestionGenerator {
         throw e
     } catch (e: Exception) {
         Log.e(AI_TAG, "AI generation failed [${e::class.simpleName}]: ${e.message}", e)
-        val raw = e.message.orEmpty().lowercase()
+        val detail = e.message?.trim().orEmpty()
+        val raw = detail.lowercase()
         val friendly = when {
             "app check" in raw || "403" in raw || "attestation" in raw || "permission" in raw ->
-                "App Check blocked AI (403). Debug APKs need a registered App Check debug token in Firebase, or tap Play Classic."
+                "AI blocked (403): $detail"
             "quota" in raw || "429" in raw || "resource_exhausted" in raw ->
-                "AI quota temporarily busy (429). Wait a moment or play Classic."
-            else -> e.localizedMessage ?: "AI question generation failed."
+                "AI quota busy (429): $detail"
+            else -> detail.ifBlank { "AI question generation failed." }
         }
         Result.failure(Exception(friendly))
     }
