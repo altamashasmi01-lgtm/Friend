@@ -28,7 +28,6 @@ jobs:
           fi
           SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
           if [ ! -x "$SDKMANAGER" ]; then
-            echo "Downloading Android command-line tools..."
             curl -fsSL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o /tmp/cmdtools.zip
             mkdir -p "$SDK_ROOT/cmdline-tools"
             rm -rf "$SDK_ROOT/cmdline-tools/latest" /tmp/cmdtools_unpack
@@ -84,16 +83,21 @@ jobs:
           if [ -f gradle/wrapper/gradle-wrapper.jar ] && [ -f gradlew ]; then
             chmod +x gradlew
             BUILD_CMD="./gradlew"
-            echo "Using ./gradlew wrapper"
           else
             BUILD_CMD="gradle"
-            echo "gradle-wrapper.jar not found in repo — using preinstalled Gradle 9.3.1"
           fi
-          if ! $BUILD_CMD :app:assembleDebug --no-configuration-cache --stacktrace 2>&1 | tee /tmp/gradle-build.log; then
+          if ! $BUILD_CMD :app:assembleDebug --no-configuration-cache 2>&1 | tee /tmp/gradle-build.log; then
             {
-              echo "### Build Failed — Error Details"
+              echo "### Build Failed — Exact Reason"
               echo '```'
-              tail -n 60 /tmp/gradle-build.log
+              echo "Build command: $BUILD_CMD"
+              echo "Has google-services.json: $(test -f app/google-services.json && echo YES || echo NO)"
+              echo "Has gradle-wrapper.jar: $(test -f gradle/wrapper/gradle-wrapper.jar && echo YES || echo NO)"
+              echo "Has img_team_quiz_emblem.jpg: $(test -f app/src/main/res/drawable/img_team_quiz_emblem.jpg && echo YES || echo NO)"
+              echo "Has space_grotesk.ttf: $(test -f app/src/main/res/font/space_grotesk.ttf && echo YES || echo NO)"
+              echo "Has assets/questions: $(ls app/src/main/assets/questions 2>/dev/null | wc -l) files"
+              echo "---"
+              tail -n 45 /tmp/gradle-build.log
               echo '```'
             } >> "$GITHUB_STEP_SUMMARY"
             exit 1
