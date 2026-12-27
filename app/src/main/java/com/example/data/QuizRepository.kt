@@ -644,4 +644,29 @@ class QuizRepository(
         handleFirestoreError(e, OperationType.UPDATE, "rooms/${room.roomCode}")
         Result.failure(e)
     }
+
+    suspend fun deleteRoom(room: Room): Result<Unit> = try {
+        val uid = requireUserId()
+        check(room.hostUid == uid) { "Only the room host can delete this room." }
+        val roomRef = db.collection("rooms").document(room.roomCode)
+
+        // Delete subcollections BEFORE the room document so isRoomHost() rule checks succeed
+        for (subName in listOf("players", "messages", "questions")) {
+            val snap = roomRef.collection(subName).get().await()
+            if (!snap.isEmpty) {
+                snap.documents.chunked(400).forEach { chunk ->
+                    val batch = db.batch()
+                    chunk.forEach { doc -> batch.delete(doc.reference) }
+                    batch.commit().await()
+                }
+            }
+        }
+        roomRef.delete().await()
+        Result.success(Unit)
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        handleFirestoreError(e, OperationType.DELETE, "rooms/${room.roomCode}")
+        Result.failure(e)
+    }
 }

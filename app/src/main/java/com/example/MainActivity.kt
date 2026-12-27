@@ -177,15 +177,18 @@ private fun AuthenticatedTeamQuiz(
                 onJoinCodeChange = viewModel::updateJoinCode,
                 onCreateRoom = viewModel::createRoom,
                 onJoinRoom = viewModel::joinRoom,
+                onDeleteRoom = viewModel::deleteRoom,
                 onDismissBanner = viewModel::clearBanner
             )
             AppScreen.LOBBY -> LobbyScreen(
                 state = state,
                 onToggleLanguage = viewModel::toggleLanguage,
                 onLeave = viewModel::leaveToHome,
+                onDeleteRoom = viewModel::deleteActiveRoom,
                 onCategoryChange = viewModel::selectCategory,
                 onQuestionModeSelect = viewModel::selectQuestionMode,
                 onStartGame = viewModel::startGame,
+                onPlayClassicInstead = viewModel::switchToClassicAndStart,
                 onDismissBanner = viewModel::clearBanner,
                 onToggleChat = viewModel::toggleChat,
                 onSendMessage = viewModel::sendChatMessage,
@@ -197,6 +200,7 @@ private fun AuthenticatedTeamQuiz(
                 onSelectOption = viewModel::submitAnswer,
                 onNextQuestion = viewModel::advanceNextQuestion,
                 onLeave = viewModel::leaveToHome,
+                onDeleteRoom = viewModel::deleteActiveRoom,
                 onToggleChat = viewModel::toggleChat,
                 onSendMessage = viewModel::sendChatMessage,
                 onSendReaction = viewModel::sendReaction
@@ -205,7 +209,8 @@ private fun AuthenticatedTeamQuiz(
                 state = state,
                 onToggleLanguage = viewModel::toggleLanguage,
                 onPlayAgain = viewModel::playAgain,
-                onGoHome = viewModel::leaveToHome
+                onGoHome = viewModel::leaveToHome,
+                onDeleteRoom = viewModel::deleteActiveRoom
             )
         }
     }

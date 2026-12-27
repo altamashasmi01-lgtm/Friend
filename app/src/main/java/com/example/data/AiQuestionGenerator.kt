@@ -194,11 +194,19 @@ class AiQuestionGenerator {
         Result.success(parsed.take(count))
     } catch (e: TimeoutCancellationException) {
         Log.e(AI_TAG, "AI question generation timed out after fallback", e)
-        Result.failure(Exception("AI took too long to generate questions. Check internet and try again."))
+        Result.failure(Exception("AI took too long to generate questions. Check internet and retry or play Classic."))
     } catch (e: CancellationException) {
         throw e
     } catch (e: Exception) {
-        Log.e(AI_TAG, "AI question generation failed", e)
-        Result.failure(Exception(e.localizedMessage ?: "AI question generation failed."))
+        Log.e(AI_TAG, "AI generation failed [${e::class.simpleName}]: ${e.message}", e)
+        val raw = e.message.orEmpty().lowercase()
+        val friendly = when {
+            "app check" in raw || "403" in raw || "attestation" in raw || "permission" in raw ->
+                "App Check blocked AI (403). Debug APKs need a registered App Check debug token in Firebase, or tap Play Classic."
+            "quota" in raw || "429" in raw || "resource_exhausted" in raw ->
+                "AI quota temporarily busy (429). Wait a moment or play Classic."
+            else -> e.localizedMessage ?: "AI question generation failed."
+        }
+        Result.failure(Exception(friendly))
     }
 }

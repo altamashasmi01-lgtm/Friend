@@ -13,6 +13,38 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Ensure google-services.json exists
+        env:
+          GOOGLE_SERVICES_SECRET: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -f app/google-services.json ]; then
+            echo "Found app/google-services.json in repository."
+          elif [ -n "$GOOGLE_SERVICES_SECRET" ]; then
+            mkdir -p app
+            TRIMMED="$(printf '%s' "$GOOGLE_SERVICES_SECRET" | sed 's/^[[:space:]]*//')"
+            case "$TRIMMED" in
+              \{*)
+                printf '%s\n' "$GOOGLE_SERVICES_SECRET" > app/google-services.json
+                ;;
+              *)
+                printf '%s' "$GOOGLE_SERVICES_SECRET" | tr -d '\r\n' | base64 --decode > app/google-services.json
+                ;;
+            esac
+            echo "Restored app/google-services.json from GitHub Secret (GOOGLE_SERVICES_JSON)."
+          else
+            cat << 'EOF' >> "$GITHUB_STEP_SUMMARY"
+### Missing Firebase Config (`app/google-services.json`)
+AI Studio skipped `app/google-services.json` when pushing to GitHub.
+
+Fix (pick either one):
+1. **GitHub Secret (recommended):** Repo Settings -> Secrets and variables -> Actions -> New repository secret -> Name: `GOOGLE_SERVICES_JSON`, Value: paste contents of `app/google-services.json` from AI Studio.
+2. **Direct upload:** Add the file `app/google-services.json` directly into the `app/` folder in your GitHub repo.
+
+Then re-run this workflow from the **Actions** tab!
+EOF
+            exit 1
+          fi
+
       - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
@@ -90,13 +122,6 @@ jobs:
             {
               echo "### Build Failed — Exact Reason"
               echo '```'
-              echo "Build command: $BUILD_CMD"
-              echo "Has google-services.json: $(test -f app/google-services.json && echo YES || echo NO)"
-              echo "Has gradle-wrapper.jar: $(test -f gradle/wrapper/gradle-wrapper.jar && echo YES || echo NO)"
-              echo "Has img_team_quiz_emblem.jpg: $(test -f app/src/main/res/drawable/img_team_quiz_emblem.jpg && echo YES || echo NO)"
-              echo "Has space_grotesk.ttf: $(test -f app/src/main/res/font/space_grotesk.ttf && echo YES || echo NO)"
-              echo "Has assets/questions: $(ls app/src/main/assets/questions 2>/dev/null | wc -l) files"
-              echo "---"
               tail -n 45 /tmp/gradle-build.log
               echo '```'
             } >> "$GITHUB_STEP_SUMMARY"

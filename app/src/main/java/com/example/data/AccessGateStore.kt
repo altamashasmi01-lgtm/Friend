@@ -49,14 +49,14 @@ class AccessGateStore(context: Context) {
 
     companion object {
         private const val PREFS_NAME = "team_quiz_private_prefs"
-        private const val KEY_UNLOCKED = "friends_gate_unlocked"
+        private const val KEY_UNLOCKED = "friends_gate_unlocked_v2"
         private const val KEY_SEEN_IDS = "seen_question_ids"
         private const val SALT_USER = "tq_u_v1"
         private const val SALT_PASS = "tq_p_v1"
 
         // Precomputed SHA-256 digests so raw credentials are not stored as plain text literals
-        private val EXPECTED_USER_HASH = sha256Hex("$SALT_USER:Friend")
-        private val EXPECTED_PASS_HASH = sha256Hex("$SALT_PASS:Bakchodi")
+        private val EXPECTED_USER_HASH = sha256Hex("$SALT_USER:LOVE")
+        private val EXPECTED_PASS_HASH = sha256Hex("$SALT_PASS:LOVE")
 
         private fun sha256Hex(input: String): String {
             val bytes = MessageDigest.getInstance("SHA-256").digest(input.toByteArray(Charsets.UTF_8))

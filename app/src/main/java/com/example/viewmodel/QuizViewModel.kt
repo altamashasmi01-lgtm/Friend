@@ -323,7 +323,36 @@ class QuizViewModel(
                     setBanner(fsError?.localizedMessage ?: "Connection interrupted")
                 }
                 .collect { room ->
-                    if (room == null) return@collect
+                    if (room == null) {
+                        if (_uiState.value.activeRoom != null) {
+                            val lang = _uiState.value.language
+                            detachRoomListeners()
+                            refreshAntiRepeatCounts()
+                            _uiState.update {
+                                it.copy(
+                                    screen = AppScreen.HOME,
+                                    activeRoom = null,
+                                    players = emptyList(),
+                                    messages = emptyList(),
+                                    activeQuestions = emptyList(),
+                                    isChatOpen = false,
+                                    unreadMessages = 0,
+                                    activeBursts = emptyList(),
+                                    selectedOptionForCurrentQ = null,
+                                    answeredQuestionIndex = -1,
+                                    lastPointsDelta = 0,
+                                    isGeneratingAiQuestions = false,
+                                    isBusy = false,
+                                    statusBanner = if (lang == AppLanguage.HI) {
+                                        "होस्ट ने यह रूम बंद कर दिया है।"
+                                    } else {
+                                        "The host closed this room."
+                                    }
+                                )
+                            }
+                        }
+                        return@collect
+                    }
                     val resolvedQuestions = questionBank.resolveQuestions(room.questionIds, syncedAiQuestions)
                     val targetScreen = when (room.statusEnum()) {
                         RoomStatus.LOBBY -> AppScreen.LOBBY
@@ -613,6 +642,78 @@ class QuizViewModel(
             val freshIds = pickClassicFreshIds(room.categoryEnum(), room.questionCount)
             repository.playAgain(room, state.players, freshIds)
                 .onFailure { setBanner(it.localizedMessage ?: "Could not restart match") }
+            _uiState.update { it.copy(isBusy = false) }
+        }
+    }
+
+    fun switchToClassicAndStart() {
+        _uiState.update { it.copy(questionMode = QuestionSourceMode.CLASSIC_BANK, statusBanner = null) }
+        startGame()
+    }
+
+    fun deleteActiveRoom() {
+        val room = _uiState.value.activeRoom ?: return
+        deleteRoom(room)
+    }
+
+    fun deleteRoom(room: Room) {
+        val isActive = _uiState.value.activeRoom?.roomCode == room.roomCode
+        val lang = _uiState.value.language
+        viewModelScope.launch {
+            _uiState.update { it.copy(isBusy = true, statusBanner = null) }
+            if (room.hostUid == currentUserId) {
+                repository.deleteRoom(room)
+                    .onSuccess {
+                        if (isActive) {
+                            detachRoomListeners()
+                            refreshAntiRepeatCounts()
+                            _uiState.update {
+                                it.copy(
+                                    screen = AppScreen.HOME,
+                                    activeRoom = null,
+                                    players = emptyList(),
+                                    messages = emptyList(),
+                                    activeQuestions = emptyList(),
+                                    isChatOpen = false,
+                                    unreadMessages = 0,
+                                    activeBursts = emptyList(),
+                                    selectedOptionForCurrentQ = null,
+                                    answeredQuestionIndex = -1,
+                                    lastPointsDelta = 0,
+                                    isGeneratingAiQuestions = false
+                                )
+                            }
+                        }
+                        setBanner(
+                            if (lang == AppLanguage.HI) {
+                                "रूम ${room.roomCode} डिलीट हो गया।"
+                            } else {
+                                "Room ${room.roomCode} deleted."
+                            }
+                        )
+                    }
+                    .onFailure { err ->
+                        setBanner(err.localizedMessage ?: "Could not delete room")
+                    }
+            } else {
+                repository.leaveRoom(room)
+                    .onSuccess {
+                        if (isActive) {
+                            leaveToHome()
+                        } else {
+                            setBanner(
+                                if (lang == AppLanguage.HI) {
+                                    "आप रूम ${room.roomCode} से बाहर निकल गए।"
+                                } else {
+                                    "Left room ${room.roomCode}."
+                                }
+                            )
+                        }
+                    }
+                    .onFailure { err ->
+                        setBanner(err.localizedMessage ?: "Could not leave room")
+                    }
+            }
             _uiState.update { it.copy(isBusy = false) }
         }
     }

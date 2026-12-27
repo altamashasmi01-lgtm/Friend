@@ -194,6 +194,7 @@ fun BrandTopBar(
     trailingText: String? = null,
     onLockApp: (() -> Unit)? = null,
     onSignOut: (() -> Unit)? = null,
+    trailingAction: (@Composable () -> Unit)? = null,
     leadingContent: (@Composable () -> Unit)? = null
 ) {
     Row(
@@ -238,6 +239,9 @@ fun BrandTopBar(
                 language = language,
                 onClick = onToggleLanguage
             )
+            if (trailingAction != null) {
+                trailingAction()
+            }
             if (onLockApp != null) {
                 IconButton(
                     onClick = onLockApp,

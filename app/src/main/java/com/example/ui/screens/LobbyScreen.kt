@@ -42,6 +42,7 @@ import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.HourglassTop
 import androidx.compose.material.icons.rounded.PersonAdd
 import androidx.compose.material.icons.rounded.PlayArrow
@@ -52,6 +53,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -104,9 +106,11 @@ fun LobbyScreen(
     state: QuizUiState,
     onToggleLanguage: () -> Unit,
     onLeave: () -> Unit,
+    onDeleteRoom: () -> Unit,
     onCategoryChange: (QuizCategory) -> Unit,
     onQuestionModeSelect: (QuestionSourceMode) -> Unit,
     onStartGame: () -> Unit,
+    onPlayClassicInstead: () -> Unit,
     onDismissBanner: () -> Unit,
     onToggleChat: (Boolean) -> Unit,
     onSendMessage: (String) -> Unit,
@@ -119,6 +123,20 @@ fun LobbyScreen(
     val context = LocalContext.current
     val clipboard = LocalClipboardManager.current
     var copiedFeedback by remember { mutableStateOf(false) }
+    var showDeleteConfirm by remember { mutableStateOf(false) }
+
+    if (showDeleteConfirm) {
+        DeleteRoomConfirmDialog(
+            roomCode = room.roomCode,
+            isHost = state.isHost,
+            language = state.language,
+            onConfirm = {
+                showDeleteConfirm = false
+                onDeleteRoom()
+            },
+            onDismiss = { showDeleteConfirm = false }
+        )
+    }
 
     LaunchedEffect(copiedFeedback) {
         if (copiedFeedback) {
@@ -186,27 +204,51 @@ fun LobbyScreen(
                                 .fillMaxWidth()
                                 .testTag("lobby_status_banner")
                         ) {
-                            Row(
-                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.SpaceBetween
-                            ) {
-                                Text(
-                                    text = state.statusBanner,
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = TextPrimary,
-                                    modifier = Modifier.weight(1f)
-                                )
-                                IconButton(
-                                    onClick = onDismissBanner,
-                                    modifier = Modifier.testTag("dismiss_lobby_banner_button")
+                            Column(modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.SpaceBetween
                                 ) {
-                                    Icon(
-                                        Icons.Rounded.Close,
-                                        contentDescription = "Dismiss",
-                                        tint = TextPrimary,
-                                        modifier = Modifier.size(18.dp)
+                                    Text(
+                                        text = state.statusBanner,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = TextPrimary,
+                                        modifier = Modifier.weight(1f)
                                     )
+                                    IconButton(
+                                        onClick = onDismissBanner,
+                                        modifier = Modifier.testTag("dismiss_lobby_banner_button")
+                                    ) {
+                                        Icon(
+                                            Icons.Rounded.Close,
+                                            contentDescription = "Dismiss",
+                                            tint = TextPrimary,
+                                            modifier = Modifier.size(18.dp)
+                                        )
+                                    }
+                                }
+                                if (state.isHost && state.questionMode == QuestionSourceMode.AI_FRESH) {
+                                    Row(
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                        modifier = Modifier.padding(top = 4.dp)
+                                    ) {
+                                        TextButton(
+                                            onClick = onPlayClassicInstead,
+                                            modifier = Modifier
+                                                .minimumInteractiveComponentSize()
+                                                .testTag("switch_classic_and_start_button")
+                                        ) {
+                                            Text(
+                                                text = if (state.language == AppLanguage.HI) {
+                                                    "क्लासिक से तुरंत खेलें"
+                                                } else {
+                                                    "Play Classic Instead"
+                                                },
+                                                color = WarmGold,
+                                                fontWeight = FontWeight.Bold
+                                            )
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -468,6 +510,30 @@ fun LobbyScreen(
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = TextMuted
                             )
+                            TextButton(
+                                onClick = { showDeleteConfirm = true },
+                                modifier = Modifier
+                                    .minimumInteractiveComponentSize()
+                                    .padding(top = 4.dp)
+                                    .testTag("delete_active_room_button")
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.DeleteOutline,
+                                    contentDescription = "Delete room",
+                                    tint = CoralDanger,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                                Spacer(Modifier.width(6.dp))
+                                Text(
+                                    text = if (state.language == AppLanguage.HI) {
+                                        "रूम बंद करें / डिलीट करें"
+                                    } else {
+                                        "Close & Delete Room"
+                                    },
+                                    color = CoralDanger,
+                                    style = MaterialTheme.typography.labelLarge
+                                )
+                            }
                         }
                     } else {
                         GlassCard(modifier = Modifier.fillMaxWidth(), accentBorder = ElectricViolet.copy(alpha = 0.5f)) {

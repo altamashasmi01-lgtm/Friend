@@ -45,6 +45,7 @@ import androidx.compose.material.icons.rounded.ArrowDownward
 import androidx.compose.material.icons.rounded.ArrowUpward
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.EmojiEvents
 import androidx.compose.material.icons.rounded.ExitToApp
 import androidx.compose.material.icons.rounded.Lightbulb
@@ -56,7 +57,9 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -101,6 +104,7 @@ fun GameScreen(
     onSelectOption: (Int) -> Unit,
     onNextQuestion: () -> Unit,
     onLeave: () -> Unit,
+    onDeleteRoom: () -> Unit,
     onToggleChat: (Boolean) -> Unit,
     onSendMessage: (String) -> Unit,
     onSendReaction: (String) -> Unit
@@ -110,6 +114,21 @@ fun GameScreen(
     val room = state.activeRoom ?: return
     val question = state.currentQuestion ?: return
     val s = state.strings
+    var showDeleteConfirm by remember { mutableStateOf(false) }
+
+    if (showDeleteConfirm) {
+        DeleteRoomConfirmDialog(
+            roomCode = room.roomCode,
+            isHost = state.isHost,
+            language = state.language,
+            onConfirm = {
+                showDeleteConfirm = false
+                onDeleteRoom()
+            },
+            onDismiss = { showDeleteConfirm = false }
+        )
+    }
+
     val isReveal = room.statusEnum() == RoomStatus.REVEAL
     val totalQs = room.questionIds.size.coerceAtLeast(1)
     val qIndex = room.currentQuestionIndex
@@ -130,6 +149,21 @@ fun GameScreen(
                 BrandTopBar(
                     language = state.language,
                     onToggleLanguage = onToggleLanguage,
+                    trailingAction = if (state.isHost) {
+                        {
+                            IconButton(
+                                onClick = { showDeleteConfirm = true },
+                                modifier = Modifier.testTag("delete_game_room_button")
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.DeleteOutline,
+                                    contentDescription = if (state.language == com.example.data.AppLanguage.HI) "रूम डिलीट करें" else "Delete room",
+                                    tint = CoralDanger,
+                                    modifier = Modifier.size(20.dp)
+                                )
+                            }
+                        }
+                    } else null,
                     leadingContent = {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             IconButton(

@@ -24,12 +24,14 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Replay
 import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.material.icons.rounded.TrackChanges
 import androidx.compose.material.icons.rounded.WorkspacePremium
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -56,6 +58,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.example.R
+import com.example.data.AppLanguage
 import com.example.data.RoomPlayer
 import com.example.ui.components.AvatarBadgeCircle
 import com.example.ui.components.BrandTopBar
@@ -63,6 +66,7 @@ import com.example.ui.components.ConfettiCanvas
 import com.example.ui.components.GlassCard
 import com.example.ui.components.PrimaryGlowButton
 import com.example.ui.theme.BronzeRank
+import com.example.ui.theme.CoralDanger
 import com.example.ui.theme.ElectricCyan
 import com.example.ui.theme.ElectricViolet
 import com.example.ui.theme.EmeraldSuccess
@@ -83,7 +87,8 @@ fun PodiumScreen(
     state: QuizUiState,
     onToggleLanguage: () -> Unit,
     onPlayAgain: () -> Unit,
-    onGoHome: () -> Unit
+    onGoHome: () -> Unit,
+    onDeleteRoom: () -> Unit
 ) {
     BackHandler { onGoHome() }
 
@@ -91,6 +96,20 @@ fun PodiumScreen(
     val s = state.strings
     val totalQs = room.questionIds.size.coerceAtLeast(1)
     var podiumRevealed by remember { mutableStateOf(false) }
+    var showDeleteConfirm by remember { mutableStateOf(false) }
+
+    if (showDeleteConfirm) {
+        DeleteRoomConfirmDialog(
+            roomCode = room.roomCode,
+            isHost = state.isHost,
+            language = state.language,
+            onConfirm = {
+                showDeleteConfirm = false
+                onDeleteRoom()
+            },
+            onDismiss = { showDeleteConfirm = false }
+        )
+    }
 
     LaunchedEffect(Unit) {
         podiumRevealed = true
@@ -140,6 +159,21 @@ fun PodiumScreen(
                 language = state.language,
                 onToggleLanguage = onToggleLanguage,
                 trailingText = "${room.roomCode} • ${room.categoryEnum().title(state.language)}",
+                trailingAction = if (state.isHost) {
+                    {
+                        IconButton(
+                            onClick = { showDeleteConfirm = true },
+                            modifier = Modifier.testTag("delete_podium_room_button")
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.DeleteOutline,
+                                contentDescription = if (state.language == AppLanguage.HI) "रूम डिलीट करें" else "Delete room",
+                                tint = CoralDanger,
+                                modifier = Modifier.size(20.dp)
+                            )
+                        }
+                    }
+                } else null,
                 modifier = Modifier.widthIn(max = 640.dp)
             )
 

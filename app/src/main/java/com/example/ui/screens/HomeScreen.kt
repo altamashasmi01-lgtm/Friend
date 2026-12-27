@@ -29,13 +29,17 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.automirrored.rounded.ExitToApp
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Key
 import androidx.compose.material.icons.rounded.MenuBook
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -46,6 +50,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -98,9 +106,25 @@ fun HomeScreen(
     onJoinCodeChange: (String) -> Unit,
     onCreateRoom: () -> Unit,
     onJoinRoom: (String?) -> Unit,
+    onDeleteRoom: (Room) -> Unit,
     onDismissBanner: () -> Unit
 ) {
     val s = state.strings
+    var roomPendingAction by remember { mutableStateOf<Room?>(null) }
+
+    roomPendingAction?.let { target ->
+        val isHost = target.hostUid == state.currentUserId
+        DeleteRoomConfirmDialog(
+            roomCode = target.roomCode,
+            isHost = isHost,
+            language = state.language,
+            onConfirm = {
+                roomPendingAction = null
+                onDeleteRoom(target)
+            },
+            onDismiss = { roomPendingAction = null }
+        )
+    }
 
     ArenaBackdrop {
         Column(
@@ -294,8 +318,14 @@ fun HomeScreen(
                             )
                         }
                         Spacer(Modifier.height(12.dp))
+                        val createLabel = when (state.questionMode) {
+                            QuestionSourceMode.AI_FRESH ->
+                                if (state.language == AppLanguage.HI) "AI रूम बनाएं" else "Create AI Room"
+                            QuestionSourceMode.CLASSIC_BANK ->
+                                if (state.language == AppLanguage.HI) "क्लासिक रूम बनाएं" else "Create Classic Room"
+                        }
                         PrimaryGlowButton(
-                            text = s.createRoomBtn,
+                            text = createLabel,
                             isLoading = state.isBusy,
                             onClick = onCreateRoom,
                             testTag = "create_room_button",
@@ -381,8 +411,10 @@ fun HomeScreen(
                     state.recentRooms.forEach { room ->
                         RecentRoomRow(
                             room = room,
+                            isHost = room.hostUid == state.currentUserId,
                             language = state.language,
-                            onClick = { onJoinRoom(room.roomCode) }
+                            onClick = { onJoinRoom(room.roomCode) },
+                            onDeleteOrLeave = { roomPendingAction = room }
                         )
                     }
                 }
@@ -556,7 +588,7 @@ private fun ModeOptionPill(
                 modifier = Modifier.size(20.dp)
             )
             Spacer(Modifier.width(8.dp))
-            Column {
+            Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = title,
                     style = MaterialTheme.typography.labelLarge,
@@ -573,15 +605,89 @@ private fun ModeOptionPill(
                     overflow = TextOverflow.Ellipsis
                 )
             }
+            if (selected) {
+                Icon(
+                    imageVector = Icons.Rounded.CheckCircle,
+                    contentDescription = "Selected",
+                    tint = accent,
+                    modifier = Modifier.size(16.dp)
+                )
+            }
         }
     }
 }
 
 @Composable
+fun DeleteRoomConfirmDialog(
+    roomCode: String,
+    isHost: Boolean,
+    language: AppLanguage,
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit
+) {
+    val isHi = language == AppLanguage.HI
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = Color(0xFF131A2F),
+        titleContentColor = TextPrimary,
+        textContentColor = TextSecondary,
+        title = {
+            Text(
+                text = when {
+                    isHost && isHi -> "रूम $roomCode डिलीट करें?"
+                    isHost -> "Delete Room $roomCode?"
+                    isHi -> "रूम $roomCode छोड़ें?"
+                    else -> "Leave Room $roomCode?"
+                },
+                style = MaterialTheme.typography.titleLarge
+            )
+        },
+        text = {
+            Text(
+                text = when {
+                    isHost && isHi -> "यह रूम और इसकी चैट हमेशा के लिए हट जाएगी ताकि आप नया रूम साफ-सुथरे तरीके से बना सकें।"
+                    isHost -> "This will permanently close and delete this room and its chat for all players."
+                    isHi -> "आप इस रूम की लिस्ट से बाहर निकल जाएंगे।"
+                    else -> "You will be removed from this room and your active rooms list."
+                },
+                style = MaterialTheme.typography.bodyMedium
+            )
+        },
+        confirmButton = {
+            TextButton(
+                onClick = onConfirm,
+                modifier = Modifier.testTag("confirm_delete_room_button")
+            ) {
+                Text(
+                    text = when {
+                        isHost && isHi -> "डिलीट करें"
+                        isHost -> "Delete"
+                        isHi -> "छोड़ें"
+                        else -> "Leave"
+                    },
+                    color = CoralDanger,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text(
+                    text = if (isHi) "रद्द करें" else "Cancel",
+                    color = TextSecondary
+                )
+            }
+        }
+    )
+}
+
+@Composable
 private fun RecentRoomRow(
     room: Room,
-    language: com.example.data.AppLanguage,
-    onClick: () -> Unit
+    isHost: Boolean,
+    language: AppLanguage,
+    onClick: () -> Unit,
+    onDeleteOrLeave: () -> Unit
 ) {
     val category = room.categoryEnum()
     GlassCard(
@@ -594,7 +700,7 @@ private fun RecentRoomRow(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 14.dp, vertical = 12.dp),
+                .padding(start = 14.dp, end = 6.dp, top = 10.dp, bottom = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
@@ -632,25 +738,38 @@ private fun RecentRoomRow(
                     )
                 }
             }
-            Surface(
-                shape = RoundedCornerShape(50),
-                color = EmeraldSuccess.copy(alpha = 0.16f)
-            ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
-                    verticalAlignment = Alignment.CenterVertically
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Surface(
+                    shape = RoundedCornerShape(50),
+                    color = EmeraldSuccess.copy(alpha = 0.16f)
                 ) {
-                    Text(
-                        text = room.status,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = EmeraldSuccess
-                    )
-                    Spacer(Modifier.width(4.dp))
+                    Row(
+                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = room.status,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = EmeraldSuccess
+                        )
+                        Spacer(Modifier.width(3.dp))
+                        Icon(
+                            Icons.AutoMirrored.Rounded.ArrowForward,
+                            contentDescription = null,
+                            tint = EmeraldSuccess,
+                            modifier = Modifier.size(13.dp)
+                        )
+                    }
+                }
+                IconButton(
+                    onClick = onDeleteOrLeave,
+                    modifier = Modifier.testTag("delete_room_${room.roomCode}")
+                ) {
                     Icon(
-                        Icons.AutoMirrored.Rounded.ArrowForward,
-                        contentDescription = null,
-                        tint = EmeraldSuccess,
-                        modifier = Modifier.size(13.dp)
+                        imageVector = if (isHost) Icons.Rounded.DeleteOutline else Icons.AutoMirrored.Rounded.ExitToApp,
+                        contentDescription = if (isHost) "Delete room" else "Leave room",
+                        tint = if (isHost) CoralDanger else TextSecondary,
+                        modifier = Modifier.size(20.dp)
                     )
                 }
             }
