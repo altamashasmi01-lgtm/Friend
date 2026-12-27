@@ -1,0 +1,135 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Player display preferences stored privately per authenticated Google account.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "Chosen in-game nickname (1-24 chars)." },
+        "avatarId": { "type": "string", "description": "Selected stylish avatar badge identifier." },
+        "preferredLang": { "type": "string", "enum": ["EN", "HI"], "description": "UI and quiz language preference." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "avatarId", "preferredLang", "createdAt", "updatedAt"]
+    },
+    "Room": {
+      "title": "Room",
+      "description": "Private 2-6 player multiplayer quiz battle room.",
+      "type": "object",
+      "properties": {
+        "roomCode": { "type": "string", "description": "6-character uppercase alphanumeric code matching document ID." },
+        "hostUid": { "type": "string", "description": "Immutable Firebase Auth UID of the room host." },
+        "hostName": { "type": "string", "description": "Display name of the host." },
+        "category": { "type": "string", "enum": ["GENERAL_KNOWLEDGE", "CRICKET", "BOLLYWOOD", "RIDDLES", "MIXED_FUN"] },
+        "questionCount": { "type": "integer", "description": "Number of questions per round (1-20, default 10)." },
+        "secondsPerQuestion": { "type": "integer", "description": "Timer seconds per question (5-60, default 15)." },
+        "questionIds": { "type": "array", "description": "Ordered list of selected question IDs from bundled JSON assets." },
+        "status": { "type": "string", "enum": ["LOBBY", "PLAYING", "REVEAL", "FINISHED"] },
+        "currentQuestionIndex": { "type": "integer", "description": "Zero-based index of the active question." },
+        "questionStartedAtMs": { "type": "integer", "description": "Epoch milliseconds when current question started." },
+        "roundNumber": { "type": "integer", "description": "Increments on Play Again inside the same room." },
+        "memberUids": { "type": "array", "description": "Bounded list of up to 6 active member UIDs." },
+        "maxPlayers": { "type": "integer", "description": "Maximum allowed players in room (6)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "roomCode", "hostUid", "hostName", "category", "questionCount", "secondsPerQuestion",
+        "questionIds", "status", "currentQuestionIndex", "questionStartedAtMs", "roundNumber",
+        "memberUids", "maxPlayers", "createdAt", "updatedAt"
+      ]
+    },
+    "RoomPlayer": {
+      "title": "RoomPlayer",
+      "description": "Live score, accuracy, speed stats, and latest reaction burst for a player in a room.",
+      "type": "object",
+      "properties": {
+        "roomCode": { "type": "string", "description": "Parent room code." },
+        "uid": { "type": "string", "description": "Player Firebase Auth UID matching document ID." },
+        "displayName": { "type": "string", "description": "Player display name." },
+        "avatarId": { "type": "string", "description": "Player avatar badge ID." },
+        "role": { "type": "string", "enum": ["HOST", "PLAYER"] },
+        "score": { "type": "integer" },
+        "correctCount": { "type": "integer" },
+        "answeredCount": { "type": "integer" },
+        "totalResponseMs": { "type": "integer" },
+        "streak": { "type": "integer" },
+        "lastQuestionIndex": { "type": "integer" },
+        "lastAnswerIndex": { "type": "integer" },
+        "lastAnswerCorrect": { "type": "boolean" },
+        "lastPointsEarned": { "type": "integer" },
+        "lastReactionEmoji": { "type": "string" },
+        "lastReactionNonce": { "type": "integer" },
+        "lastReactionAtMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "roomCode", "uid", "displayName", "avatarId", "role", "score", "correctCount",
+        "answeredCount", "totalResponseMs", "streak", "lastQuestionIndex", "lastAnswerIndex",
+        "lastAnswerCorrect", "lastPointsEarned", "lastReactionEmoji", "lastReactionNonce",
+        "lastReactionAtMs", "createdAt", "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Immutable live chat message inside a room's lobby or active game.",
+      "type": "object",
+      "properties": {
+        "roomCode": { "type": "string" },
+        "senderUid": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderAvatarId": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()." }
+      },
+      "required": ["roomCode", "senderUid", "senderName", "senderAvatarId", "text", "createdAt"]
+    },
+    "RoomQuestion": {
+      "title": "RoomQuestion",
+      "description": "AI-generated bilingual question synced to all room members for a round.",
+      "type": "object",
+      "properties": {
+        "roomCode": { "type": "string" },
+        "questionId": { "type": "string" },
+        "category": { "type": "string", "enum": ["GENERAL_KNOWLEDGE", "CRICKET", "BOLLYWOOD", "RIDDLES", "MIXED_FUN"] },
+        "questionEn": { "type": "string" },
+        "questionHi": { "type": "string" },
+        "optionsEn": { "type": "array" },
+        "optionsHi": { "type": "array" },
+        "correctIndex": { "type": "integer" },
+        "explanationEn": { "type": "string" },
+        "explanationHi": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "roomCode", "questionId", "category", "questionEn", "questionHi",
+        "optionsEn", "optionsHi", "correctIndex", "explanationEn", "explanationHi", "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user display name, avatar badge, and Hindi/English preference."
+    },
+    "/rooms/{roomCode}": {
+      "schema": { "$ref": "#/entities/Room" },
+      "description": "Private 6-player quiz battle rooms addressed by 6-char uppercase code."
+    },
+    "/rooms/{roomCode}/players/{playerId}": {
+      "schema": { "$ref": "#/entities/RoomPlayer" },
+      "description": "Real-time player slots, answers, scores, stats, and emoji reaction bursts."
+    },
+    "/rooms/{roomCode}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Live chat messages visible only to members of the room."
+    },
+    "/rooms/{roomCode}/questions/{questionId}": {
+      "schema": { "$ref": "#/entities/RoomQuestion" },
+      "description": "Fresh AI-generated bilingual quiz questions written by host and read by all room members."
+    }
+  }
+}

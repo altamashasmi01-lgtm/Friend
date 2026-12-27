@@ -1,0 +1,222 @@
+[
+  {
+    "id": "bw_01",
+    "category": "BOLLYWOOD",
+    "questionEn": "Who directed the blockbuster movie '3 Idiots'?",
+    "questionHi": "सुपरहिट फिल्म '3 इडियट्स' का निर्देशन किसने किया था?",
+    "optionsEn": ["Karan Johar", "Rajkumar Hirani", "Sanjay Leela Bhansali", "Rohit Shetty"],
+    "optionsHi": ["करण जौहर", "राजकुमार हिरानी", "संजय लीला भंसाली", "रोहित शेट्टी"],
+    "correctIndex": 1,
+    "explanationEn": "Rajkumar Hirani directed '3 Idiots' (2009) starring Aamir Khan.",
+    "explanationHi": "राजकुमार हिरानी ने आमिर खान अभिनीत '3 इडियट्स' (2009) बनाई थी।"
+  },
+  {
+    "id": "bw_02",
+    "category": "BOLLYWOOD",
+    "questionEn": "Which legendary singer is known as the 'Nightingale of India'?",
+    "questionHi": "किस महान गायिका को 'भारत कोकिला' या स्वर कोकिला कहा जाता है?",
+    "optionsEn": ["Asha Bhosle", "Lata Mangeshkar", "Shreya Ghoshal", "Alka Yagnik"],
+    "optionsHi": ["आशा भोसले", "लता मंगेशकर", "श्रेया घोषाल", "अलका याग्निक"],
+    "correctIndex": 1,
+    "explanationEn": "Lata Mangeshkar recorded thousands of timeless songs across languages.",
+    "explanationHi": "लता मंगेशकर ने कई भाषाओं में हजारों यादगार गीत गाए।"
+  },
+  {
+    "id": "bw_03",
+    "category": "BOLLYWOOD",
+    "questionEn": "Who composed the Oscar-winning song 'Jai Ho'?",
+    "questionHi": "ऑस्कर विजेता गीत 'जय हो' का संगीत किसने तैयार किया था?",
+    "optionsEn": ["Pritam", "A.R. Rahman", "Vishal-Shekhar", "Shankar-Ehsaan-Loy"],
+    "optionsHi": ["प्रीतम", "ए.आर. रहमान", "विशाल-शेखर", "शंकर-एहसान-लॉय"],
+    "correctIndex": 1,
+    "explanationEn": "A.R. Rahman won two Oscars in 2009 for Slumdog Millionaire.",
+    "explanationHi": "ए.आर. रहमान ने 2009 में 'स्लमडॉग मिलियनेयर' के लिए दो ऑस्कर जीते।"
+  },
+  {
+    "id": "bw_04",
+    "category": "BOLLYWOOD",
+    "questionEn": "Which classic film features the iconic villain 'Gabbar Singh'?",
+    "questionHi": "प्रसिद्ध खलनायक 'गब्बर सिंह' किस क्लासिक फिल्म में हैं?",
+    "optionsEn": ["Deewaar", "Sholay", "Zanjeer", "Don"],
+    "optionsHi": ["दीवार", "शोले", "ज़ंजीर", "डॉन"],
+    "correctIndex": 1,
+    "explanationEn": "Amjad Khan played Gabbar Singh in the 1975 epic 'Sholay'.",
+    "explanationHi": "अमजद खान ने 1975 की फिल्म 'शोले' में गब्बर सिंह का किरदार निभाया।"
+  },
+  {
+    "id": "bw_05",
+    "category": "BOLLYWOOD",
+    "questionEn": "Which film won the Oscar for Best Original Song with 'Naatu Naatu'?",
+    "questionHi": "'नाटू नाटू' गाने ने किस फिल्म के लिए ऑस्कर जीता था?",
+    "optionsEn": ["Baahubali 2", "Pushpa", "RRR", "KGF 2"],
+    "optionsHi": ["बाहुबली 2", "पुष्पा", "RRR", "KGF 2"],
+    "correctIndex": 2,
+    "explanationEn": "M.M. Keeravaani and Chandrabose won for RRR at the 2023 Oscars.",
+    "explanationHi": "एम.एम. कीरवानी और चंद्रबोस ने 2023 में RRR के लिए ऑस्कर जीता।"
+  },
+  {
+    "id": "bw_06",
+    "category": "BOLLYWOOD",
+    "questionEn": "Which actor played the lead role of 'Rancho' in '3 Idiots'?",
+    "questionHi": "'3 इडियट्स' में 'रैंचो' का मुख्य किरदार किसने निभाया था?",
+    "optionsEn": ["Shah Rukh Khan", "Salman Khan", "Aamir Khan", "R. Madhavan"],
+    "optionsHi": ["शाहरुख खान", "सलमान खान", "आमिर खान", "आर. माधवन"],
+    "correctIndex": 2,
+    "explanationEn": "Aamir Khan played Ranchhoddas Shamaldas Chanchad (Rancho).",
+    "explanationHi": "आमिर खान ने रणछोड़दास श्यामलदास चांचड़ (रैंचो) की भूमिका निभाई।"
+  },
+  {
+    "id": "bw_07",
+    "category": "BOLLYWOOD",
+    "questionEn": "In 'DDLJ', what is the famous character name of Kajol?",
+    "questionHi": "फिल्म 'DDLJ' में काजोल के किरदार का नाम क्या है?",
+    "optionsEn": ["Anjali", "Simran", "Tina", "Naina"],
+    "optionsHi": ["अंजलि", "सिमरन", "टीना", "नैना"],
+    "correctIndex": 1,
+    "explanationEn": "Amrish Puri's iconic line 'Jaa Simran, jaa' became pop culture history.",
+    "explanationHi": "'जा सिमरन जा, जी ले अपनी ज़िंदगी' आज भी बेहद प्रसिद्ध डायलॉग है।"
+  },
+  {
+    "id": "bw_08",
+    "category": "BOLLYWOOD",
+    "questionEn": "Which movie is famous for the song 'Chaiyya Chaiyya' shot on a train?",
+    "questionHi": "ट्रेन पर फिल्माया गया मशहूर गाना 'छैया छैया' किस फिल्म का है?",
+    "optionsEn": ["Swades", "Dil Se", "Rangeela", "Taal"],
+    "optionsHi": ["स्वदेस", "दिल से", "रंगीला", "ताल"],
+    "correctIndex": 1,
+    "explanationEn": "Shah Rukh Khan danced atop the Nilgiri Mountain Railway in 'Dil Se'.",
+    "explanationHi": "शाहरुख खान ने 'दिल से' में नीलगिरी ट्रेन की छत पर यह नृत्य किया था।"
+  },
+  {
+    "id": "bw_09",
+    "category": "BOLLYWOOD",
+    "questionEn": "Who starred as 'Geet' in the romantic comedy 'Jab We Met'?",
+    "questionHi": "'जब वी मेट' फिल्म में 'गीत' का किरदार किसने निभाया था?",
+    "optionsEn": ["Priyanka Chopra", "Deepika Padukone", "Kareena Kapoor", "Katrina Kaif"],
+    "optionsHi": ["प्रियंका चोपड़ा", "दीपिका पादुकोण", "करीना कपूर", "कैटरीना कैफ"],
+    "correctIndex": 2,
+    "explanationEn": "Kareena Kapoor's lively role opposite Shahid Kapoor became iconic.",
+    "explanationHi": "शाहिद कपूर के साथ करीना कपूर का यह किरदार दर्शकों को खूब पसंद आया।"
+  },
+  {
+    "id": "bw_10",
+    "category": "BOLLYWOOD",
+    "questionEn": "Which singer is widely known for hits like 'Tum Hi Ho' and 'Kesariya'?",
+    "questionHi": "'तुम ही हो' और 'केसरिया' जैसे सुपरहिट गाने किसने गाए हैं?",
+    "optionsEn": ["Sonu Nigam", "Arijit Singh", "KK", "Jubin Nautiyal"],
+    "optionsHi": ["सोनू निगम", "अरिजीत सिंह", "केके", "जुबिन नौटियाल"],
+    "correctIndex": 1,
+    "explanationEn": "Arijit Singh became the defining romantic voice of modern Bollywood.",
+    "explanationHi": "अरिजीत सिंह आधुनिक बॉलीवुड के सबसे लोकप्रिय रोमांटिक गायक हैं।"
+  },
+  {
+    "id": "bw_11",
+    "category": "BOLLYWOOD",
+    "questionEn": "Which movie revolves around a cricket match against British officers in 1893?",
+    "questionHi": "1893 में अंग्रेजों के खिलाफ क्रिकेट मैच पर आधारित फिल्म कौन सी है?",
+    "optionsEn": ["Chak De! India", "Lagaan", "Dangal", "83"],
+    "optionsHi": ["चक दे! इंडिया", "लगान", "दंगल", "83"],
+    "correctIndex": 1,
+    "explanationEn": "'Lagaan' (2001) earned an Academy Award nomination for Best Foreign Film.",
+    "explanationHi": "'लगान' (2001) ऑस्कर के लिए सर्वश्रेष्ठ विदेशी फिल्म में नामांकित हुई थी।"
+  },
+  {
+    "id": "bw_12",
+    "category": "BOLLYWOOD",
+    "questionEn": "Who directed 'Zindagi Na Milegi Dobara'?",
+    "questionHi": "'ज़िंदगी ना मिलेगी दोबारा' का निर्देशन किसने किया था?",
+    "optionsEn": ["Farhan Akhtar", "Zoya Akhtar", "Imtiaz Ali", "Ayan Mukerji"],
+    "optionsHi": ["फरहान अख्तर", "ज़ोया अख्तर", "इम्तियाज़ अली", "अयान मुखर्जी"],
+    "correctIndex": 1,
+    "explanationEn": "Zoya Akhtar shot the iconic road-trip drama across Spain.",
+    "explanationHi": "ज़ोया अख्तर ने इस शानदार रोड-ट्रिप फिल्म की शूटिंग स्पेन में की थी।"
+  },
+  {
+    "id": "bw_13",
+    "category": "BOLLYWOOD",
+    "questionEn": "Who is called the 'Big B' of Bollywood?",
+    "questionHi": "बॉलीवुड का 'बिग बी' (Big B) किसे कहा जाता है?",
+    "optionsEn": ["Dharmendra", "Amitabh Bachchan", "Rajesh Khanna", "Rishi Kapoor"],
+    "optionsHi": ["धर्मेंद्र", "अमिताभ बच्चन", "राजेश खन्ना", "ऋषि कपूर"],
+    "correctIndex": 1,
+    "explanationEn": "Amitabh Bachchan has captivated audiences for over five decades.",
+    "explanationHi": "अमिताभ बच्चन पाँच दशकों से अधिक समय से दर्शकों के दिलों पर राज कर रहे हैं।"
+  },
+  {
+    "id": "bw_14",
+    "category": "BOLLYWOOD",
+    "questionEn": "Which sports film features Shah Rukh Khan coaching the Indian women's hockey team?",
+    "questionHi": "शाहरुख खान ने किस फिल्म में भारतीय महिला हॉकी टीम के कोच की भूमिका निभाई?",
+    "optionsEn": ["Swades", "Chak De! India", "Dangal", "Sultan"],
+    "optionsHi": ["स्वदेस", "चक दे! इंडिया", "दंगल", "सुल्तान"],
+    "correctIndex": 1,
+    "explanationEn": "He played Kabir Khan, leading the underdog team to World Cup glory.",
+    "explanationHi": "उन्होंने कबीर खान का किरदार निभाकर टीम को विश्व कप जिताया।"
+  },
+  {
+    "id": "bw_15",
+    "category": "BOLLYWOOD",
+    "questionEn": "Which musical instrument is Pandit Ravi Shankar globally famous for playing?",
+    "questionHi": "पंडित रविशंकर किस वाद्ययंत्र के लिए विश्व भर में प्रसिद्ध हैं?",
+    "optionsEn": ["Tabla", "Flute", "Sitar", "Sarod"],
+    "optionsHi": ["तबला", "बांसुरी", "सितार", "सरोद"],
+    "correctIndex": 2,
+    "explanationEn": "Pandit Ravi Shankar brought Indian classical sitar to global audiences.",
+    "explanationHi": "पंडित रविशंकर ने भारतीय शास्त्रीय सितार को दुनिया भर में पहचान दिलाई।"
+  },
+  {
+    "id": "bw_16",
+    "category": "BOLLYWOOD",
+    "questionEn": "Which animated song asks 'All Izz Well'?",
+    "questionHi": "'ऑल इज़ वेल' (All Izz Well) गाना किस फिल्म में है?",
+    "optionsEn": ["PK", "3 Idiots", "Taare Zameen Par", "Munna Bhai MBBS"],
+    "optionsHi": ["पीके", "3 इडियट्स", "तारे ज़मीन पर", "मुन्ना भाई MBBS"],
+    "correctIndex": 1,
+    "explanationEn": "Sonu Nigam, Shaan, and Swanand Kirkire sang this stress-busting anthem.",
+    "explanationHi": "सोनू निगम, शान और स्वानंद किरकिरे ने यह लोकप्रिय गीत गाया था।"
+  },
+  {
+    "id": "bw_17",
+    "category": "BOLLYWOOD",
+    "questionEn": "Which Bollywood movie is about wrestling sisters Geeta and Babita Phogat?",
+    "questionHi": "पहलवान बहनों गीता और बबीता फोगाट पर बनी फिल्म कौन सी है?",
+    "optionsEn": ["Sultan", "Dangal", "Bhaag Milkha Bhaag", "Mary Kom"],
+    "optionsHi": ["सुल्तान", "दंगल", "भाग मिल्खा भाग", "मैरी कॉम"],
+    "correctIndex": 1,
+    "explanationEn": "'Dangal' (2016) became one of the highest-grossing Indian films ever.",
+    "explanationHi": "'दंगल' (2016) भारत की सबसे ज्यादा कमाई करने वाली फिल्मों में से एक है।"
+  },
+  {
+    "id": "bw_18",
+    "category": "BOLLYWOOD",
+    "questionEn": "What is the famous line spoken by Shah Rukh Khan in 'Om Shanti Om'?",
+    "questionHi": "'ओम शांति ओम' का शाहरुख खान का मशहूर डायलॉग क्या है?",
+    "optionsEn": ["Picture abhi baaki hai", "Mogambo khush hua", "Kitne aadmi the", "Rishte mein toh hum"],
+    "optionsHi": ["पिक्चर अभी बाकी है मेरे दोस्त", "मोगैम्बो खुश हुआ", "कितने आदमी थे", "रिश्ते में तो हम तुम्हारे"],
+    "correctIndex": 0,
+    "explanationEn": "'Picture abhi baaki hai mere dost' celebrates hopeful endings.",
+    "explanationHi": "'पिक्चर अभी बाकी है मेरे दोस्त' उम्मीद और सकारात्मकता का प्रतीक है।"
+  },
+  {
+    "id": "bw_19",
+    "category": "BOLLYWOOD",
+    "questionEn": "Who directed 'Gully Boy' starring Ranveer Singh and Alia Bhatt?",
+    "questionHi": "रणवीर सिंह और आलिया भट्ट की 'गली बॉय' का निर्देशन किसने किया?",
+    "optionsEn": ["Anurag Kashyap", "Zoya Akhtar", "Shoojit Sircar", "Kabir Khan"],
+    "optionsHi": ["अनुराग कश्यप", "ज़ोया अख्तर", "शूजीत सरकार", "कबीर खान"],
+    "correctIndex": 1,
+    "explanationEn": "The 2019 hit celebrated Mumbai's underground hip-hop scene.",
+    "explanationHi": "2019 की इस फिल्म ने मुंबई के अंडरग्राउंड रैप संगीत को चमकाया।"
+  },
+  {
+    "id": "bw_20",
+    "category": "BOLLYWOOD",
+    "questionEn": "Which singer is celebrated as 'The King of Pop' globally?",
+    "questionHi": "दुनिया भर में 'किंग ऑफ पॉप' (King of Pop) किसे कहा जाता है?",
+    "optionsEn": ["Elvis Presley", "Michael Jackson", "Bruno Mars", "Ed Sheeran"],
+    "optionsHi": ["एल्विस प्रेस्ली", "माइकल जैक्सन", "ब्रूनो मार्स", "एड शीरन"],
+    "correctIndex": 1,
+    "explanationEn": "Michael Jackson revolutionized pop music and the iconic moonwalk.",
+    "explanationHi": "माइकल जैक्सन ने पॉप संगीत और मूनवॉक नृत्य को नई पहचान दी।"
+  }
+]

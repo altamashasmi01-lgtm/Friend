@@ -1,0 +1,222 @@
+[
+  {
+    "id": "cr_01",
+    "category": "CRICKET",
+    "questionEn": "Which country won the first ever ICC Cricket World Cup in 1975?",
+    "questionHi": "1975 में पहला ICC क्रिकेट विश्व कप किस देश ने जीता था?",
+    "optionsEn": ["Australia", "West Indies", "England", "India"],
+    "optionsHi": ["ऑस्ट्रेलिया", "वेस्ट इंडीज़", "इंग्लैंड", "भारत"],
+    "correctIndex": 1,
+    "explanationEn": "West Indies beat Australia by 17 runs at Lord's in 1975.",
+    "explanationHi": "वेस्ट इंडीज़ ने लॉर्ड्स में ऑस्ट्रेलिया को 17 रनों से हराया था।"
+  },
+  {
+    "id": "cr_02",
+    "category": "CRICKET",
+    "questionEn": "Who is known as the 'God of Cricket'?",
+    "questionHi": "क्रिकेट का भगवान (God of Cricket) किसे कहा जाता है?",
+    "optionsEn": ["Virat Kohli", "Brian Lara", "Sachin Tendulkar", "Ricky Ponting"],
+    "optionsHi": ["विराट कोहली", "ब्रायन लारा", "सचिन तेंदुलकर", "रिकी पोंटिंग"],
+    "correctIndex": 2,
+    "explanationEn": "Sachin Tendulkar scored 100 international centuries in his career.",
+    "explanationHi": "सचिन तेंदुलकर ने अंतरराष्ट्रीय क्रिकेट में 100 शतक लगाए हैं।"
+  },
+  {
+    "id": "cr_03",
+    "category": "CRICKET",
+    "questionEn": "How many yards long is a standard cricket pitch?",
+    "questionHi": "मानक क्रिकेट पिच की लंबाई कितने गज (yards) होती है?",
+    "optionsEn": ["18 yards", "20 yards", "22 yards", "24 yards"],
+    "optionsHi": ["18 गज", "20 गज", "22 गज", "24 गज"],
+    "correctIndex": 2,
+    "explanationEn": "The distance between the two sets of stumps is 22 yards (20.12 m).",
+    "explanationHi": "दोनों स्टंप्स के बीच की दूरी 22 गज (20.12 मीटर) होती है।"
+  },
+  {
+    "id": "cr_04",
+    "category": "CRICKET",
+    "questionEn": "Who hit six sixes in one over during the 2007 T20 World Cup?",
+    "questionHi": "2007 T20 विश्व कप में एक ओवर में छह छक्के किसने लगाए थे?",
+    "optionsEn": ["MS Dhoni", "Yuvraj Singh", "Chris Gayle", "AB de Villiers"],
+    "optionsHi": ["एमएस धोनी", "युवराज सिंह", "क्रिस गेल", "एबी डिविलियर्स"],
+    "correctIndex": 1,
+    "explanationEn": "Yuvraj Singh hit Stuart Broad for 6 consecutive sixes in Durban.",
+    "explanationHi": "युवराज सिंह ने डरबन में स्टुअर्ट ब्रॉड के ओवर में 6 छक्के जड़े थे।"
+  },
+  {
+    "id": "cr_05",
+    "category": "CRICKET",
+    "questionEn": "Which team won the inaugural IPL season in 2008?",
+    "questionHi": "2008 में पहला IPL सीज़न किस टीम ने जीता था?",
+    "optionsEn": ["Chennai Super Kings", "Mumbai Indians", "Rajasthan Royals", "Deccan Chargers"],
+    "optionsHi": ["चेन्नई सुपर किंग्स", "मुंबई इंडियंस", "राजस्थान रॉयल्स", "डेक्कन चार्जर्स"],
+    "correctIndex": 2,
+    "explanationEn": "Shane Warne led Rajasthan Royals to victory in the first IPL final.",
+    "explanationHi": "शेन वॉर्न की कप्तानी में राजस्थान रॉयल्स ने पहला IPL जीता था।"
+  },
+  {
+    "id": "cr_06",
+    "category": "CRICKET",
+    "questionEn": "Who was the captain of India during the 1983 World Cup win?",
+    "questionHi": "1983 विश्व कप जीत के दौरान भारतीय टीम के कप्तान कौन थे?",
+    "optionsEn": ["Sunil Gavaskar", "Kapil Dev", "Mohinder Amarnath", "Ravi Shastri"],
+    "optionsHi": ["सुनील गावस्कर", "कपिल देव", "मोहिंदर अमरनाथ", "रवि शास्त्री"],
+    "correctIndex": 1,
+    "explanationEn": "Kapil Dev's side shocked two-time winners West Indies at Lord's.",
+    "explanationHi": "कपिल देव की टीम ने लॉर्ड्स में वेस्ट इंडीज़ को हराकर इतिहास रचा था।"
+  },
+  {
+    "id": "cr_07",
+    "category": "CRICKET",
+    "questionEn": "What is the highest individual score in Men's ODI cricket?",
+    "questionHi": "पुरुष वनडे क्रिकेट में सर्वोच्च व्यक्तिगत स्कोर क्या है?",
+    "optionsEn": ["200", "237", "264", "275"],
+    "optionsHi": ["200", "237", "264", "275"],
+    "correctIndex": 2,
+    "explanationEn": "Rohit Sharma smashed 264 off 173 balls against Sri Lanka in 2014.",
+    "explanationHi": "रोहित शर्मा ने 2014 में श्रीलंका के खिलाफ 264 रन बनाए थे।"
+  },
+  {
+    "id": "cr_08",
+    "category": "CRICKET",
+    "questionEn": "Which bowler holds the record for most wickets in Test cricket?",
+    "questionHi": "टेस्ट क्रिकेट में सबसे ज्यादा विकेट लेने का रिकॉर्ड किस गेंदबाज के नाम है?",
+    "optionsEn": ["Shane Warne", "Anil Kumble", "Muttiah Muralitharan", "James Anderson"],
+    "optionsHi": ["शेन वॉर्न", "अनिल कुंबले", "मुथैया मुरलीधरन", "जेम्स एंडरसन"],
+    "correctIndex": 2,
+    "explanationEn": "Sri Lanka's Muttiah Muralitharan took an astonishing 800 Test wickets.",
+    "explanationHi": "श्रीलंका के मुथैया मुरलीधरन ने टेस्ट में 800 विकेट लिए हैं।"
+  },
+  {
+    "id": "cr_09",
+    "category": "CRICKET",
+    "questionEn": "What does 'LBW' stand for in cricket?",
+    "questionHi": "क्रिकेट में 'LBW' का पूरा नाम क्या है?",
+    "optionsEn": ["Long Ball Wide", "Leg Before Wicket", "Line Below Wicket", "Last Ball Win"],
+    "optionsHi": ["लॉन्ग बॉल वाइड", "लेग बिफोर विकेट", "लाइन बिलो विकेट", "लास्ट बॉल विन"],
+    "correctIndex": 1,
+    "explanationEn": "A batter is out LBW if their body blocks a ball headed for the stumps.",
+    "explanationHi": "जब गेंद स्टंप्स पर लग रही हो और पैड से रुक जाए तो LBW होता है।"
+  },
+  {
+    "id": "cr_10",
+    "category": "CRICKET",
+    "questionEn": "Which stadium is famously known as the 'Home of Cricket'?",
+    "questionHi": "किस स्टेडियम को 'होम ऑफ क्रिकेट' कहा जाता है?",
+    "optionsEn": ["MCG", "Eden Gardens", "Lord's", "SCG"],
+    "optionsHi": ["MCG", "ईडन गार्डन्स", "लॉर्ड्स", "SCG"],
+    "correctIndex": 2,
+    "explanationEn": "Lord's Cricket Ground in London has hosted matches since 1814.",
+    "explanationHi": "लंदन का लॉर्ड्स स्टेडियम 1814 से ऐतिहासिक मैचों की मेज़बानी कर रहा है।"
+  },
+  {
+    "id": "cr_11",
+    "category": "CRICKET",
+    "questionEn": "How many balls are bowled in a single legal over?",
+    "questionHi": "क्रिकेट के एक वैध ओवर में कितनी गेंदें फेंकी जाती हैं?",
+    "optionsEn": ["4", "5", "6", "8"],
+    "optionsHi": ["4", "5", "6", "8"],
+    "correctIndex": 2,
+    "explanationEn": "Since 1979, every standard international over consists of 6 legal balls.",
+    "explanationHi": "मानक अंतरराष्ट्रीय क्रिकेट में एक ओवर में 6 वैध गेंदें होती हैं।"
+  },
+  {
+    "id": "cr_12",
+    "category": "CRICKET",
+    "questionEn": "Which Indian cricketer is nicknamed 'Captain Cool'?",
+    "questionHi": "किस भारतीय क्रिकेटर का उपनाम 'कैप्टन कूल' है?",
+    "optionsEn": ["Sourav Ganguly", "Rahul Dravid", "MS Dhoni", "Rohit Sharma"],
+    "optionsHi": ["सौरव गांगुली", "राहुल द्रविड़", "एमएस धोनी", "रोहित शर्मा"],
+    "correctIndex": 2,
+    "explanationEn": "MS Dhoni won all three ICC white-ball trophies as captain.",
+    "explanationHi": "एमएस धोनी ने कप्तान के तौर पर तीनों ICC व्हाइट-बॉल ट्रॉफी जीती हैं।"
+  },
+  {
+    "id": "cr_13",
+    "category": "CRICKET",
+    "questionEn": "Which team won the ICC Men's T20 World Cup 2024?",
+    "questionHi": "ICC पुरुष T20 विश्व कप 2024 किस टीम ने जीता?",
+    "optionsEn": ["South Africa", "India", "Australia", "England"],
+    "optionsHi": ["दक्षिण अफ्रीका", "भारत", "ऑस्ट्रेलिया", "इंग्लैंड"],
+    "correctIndex": 1,
+    "explanationEn": "India defeated South Africa by 7 runs in the Barbados final.",
+    "explanationHi": "भारत ने बारबाडोस फाइनल में दक्षिण अफ्रीका को 7 रनों से हराया।"
+  },
+  {
+    "id": "cr_14",
+    "category": "CRICKET",
+    "questionEn": "What is a score of zero by a batter called?",
+    "questionHi": "किसी बल्लेबाज के शून्य पर आउट होने को क्या कहते हैं?",
+    "optionsEn": ["Maiden", "Duck", "Googly", "Bye"],
+    "optionsHi": ["मेडेन", "डक", "गुगली", "बाय"],
+    "correctIndex": 1,
+    "explanationEn": "The term comes from 'duck's egg', which resembles the shape of a zero.",
+    "explanationHi": "यह शब्द 'डक एग' से आया है जिसका आकार शून्य (0) जैसा होता है।"
+  },
+  {
+    "id": "cr_15",
+    "category": "CRICKET",
+    "questionEn": "In which city is Eden Gardens located?",
+    "questionHi": "ईडन गार्डन्स क्रिकेट स्टेडियम किस शहर में स्थित है?",
+    "optionsEn": ["Mumbai", "Chennai", "Kolkata", "Ahmedabad"],
+    "optionsHi": ["मुंबई", "चेन्नई", "कोलकाता", "अहमदाबाद"],
+    "correctIndex": 2,
+    "explanationEn": "Eden Gardens in Kolkata is India's oldest iconic cricket ground.",
+    "explanationHi": "कोलकाता का ईडन गार्डन्स भारत का सबसे पुराना ऐतिहासिक मैदान है।"
+  },
+  {
+    "id": "cr_16",
+    "category": "CRICKET",
+    "questionEn": "Who scored the fastest century in Men's ODI cricket history?",
+    "questionHi": "पुरुष वनडे इतिहास में सबसे तेज शतक किसने लगाया है?",
+    "optionsEn": ["Virender Sehwag", "AB de Villiers", "Glenn Maxwell", "Corey Anderson"],
+    "optionsHi": ["वीरेंद्र सहवाग", "एबी डिविलियर्स", "ग्लेन मैक्सवेल", "कोरी एंडरसन"],
+    "correctIndex": 1,
+    "explanationEn": "AB de Villiers blasted a 31-ball century against West Indies in 2015.",
+    "explanationHi": "एबी डिविलियर्स ने 2015 में सिर्फ 31 गेंदों में शतक जड़ा था।"
+  },
+  {
+    "id": "cr_17",
+    "category": "CRICKET",
+    "questionEn": "What is the term for taking three wickets in three consecutive balls?",
+    "questionHi": "लगातार तीन गेंदों पर तीन विकेट लेने को क्या कहा जाता है?",
+    "optionsEn": ["Triple Play", "Hat-trick", "Golden Over", "Three-fer"],
+    "optionsHi": ["ट्रिपल प्ले", "हैट-ट्रिक", "गोल्डन ओवर", "थ्री-फर"],
+    "correctIndex": 1,
+    "explanationEn": "Originally a bowler was gifted a hat for achieving three in a row.",
+    "explanationHi": "लगातार तीन विकेट लेने पर पहले गेंदबाज को टोपी (hat) इनाम में दी जाती थी।"
+  },
+  {
+    "id": "cr_18",
+    "category": "CRICKET",
+    "questionEn": "Which cricketer is fondly called 'The Wall'?",
+    "questionHi": "किस क्रिकेटर को प्यार से 'द वॉल' (The Wall) कहा जाता है?",
+    "optionsEn": ["Jacques Kallis", "Rahul Dravid", "VVS Laxman", "Cheteshwar Pujara"],
+    "optionsHi": ["जैक कैलिस", "राहुल द्रविड़", "वीवीएस लक्ष्मण", "चेतेश्वर पुजारा"],
+    "correctIndex": 1,
+    "explanationEn": "Rahul Dravid faced more than 31,000 balls in Test cricket.",
+    "explanationHi": "राहुल द्रविड़ ने टेस्ट क्रिकेट में 31,000 से अधिक गेंदों का सामना किया।"
+  },
+  {
+    "id": "cr_19",
+    "category": "CRICKET",
+    "questionEn": "What is the maximum number of overs per team in an ODI match?",
+    "questionHi": "एक वनडे मैच में एक टीम को अधिकतम कितने ओवर मिलते हैं?",
+    "optionsEn": ["20", "40", "50", "60"],
+    "optionsHi": ["20", "40", "50", "60"],
+    "correctIndex": 2,
+    "explanationEn": "Each side bats for up to 50 overs in a standard One Day International.",
+    "explanationHi": "मानक वनडे अंतरराष्ट्रीय मैच में प्रत्येक टीम 50 ओवर खेलती है।"
+  },
+  {
+    "id": "cr_20",
+    "category": "CRICKET",
+    "questionEn": "Which format features two innings per team over up to 5 days?",
+    "questionHi": "किस फॉर्मेट में प्रत्येक टीम को 5 दिनों तक 2 पारियाँ खेलने को मिलती हैं?",
+    "optionsEn": ["T20", "ODI", "Test Cricket", "The Hundred"],
+    "optionsHi": ["T20", "वनडे", "टेस्ट क्रिकेट", "द हंड्रेड"],
+    "correctIndex": 2,
+    "explanationEn": "Test cricket is the longest and oldest format of the game.",
+    "explanationHi": "टेस्ट क्रिकेट इस खेल का सबसे पुराना और सबसे लंबा फॉर्मेट है।"
+  }
+]

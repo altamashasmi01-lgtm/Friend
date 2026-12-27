@@ -1,0 +1,6 @@
+{
+  "name": "Team Quiz",
+  "description": "Multiplayer quiz battle app for 2 to 6 friends with live rooms, real-time leaderboard, Hindi/English toggle, and in-game chat.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

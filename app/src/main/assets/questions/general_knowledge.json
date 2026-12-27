@@ -1,0 +1,222 @@
+[
+  {
+    "id": "gk_01",
+    "category": "GENERAL_KNOWLEDGE",
+    "questionEn": "Which planet is known as the Red Planet?",
+    "questionHi": "किस ग्रह को 'लाल ग्रह' के नाम से जाना जाता है?",
+    "optionsEn": ["Venus", "Mars", "Jupiter", "Mercury"],
+    "optionsHi": ["शुक्र", "मंगल", "बृहस्पति", "बुध"],
+    "correctIndex": 1,
+    "explanationEn": "Iron oxide (rust) on Mars's surface gives it a reddish glow.",
+    "explanationHi": "मंगल की सतह पर मौजूद आयरन ऑक्साइड (जंग) इसे लाल रंग देता है।"
+  },
+  {
+    "id": "gk_02",
+    "category": "GENERAL_KNOWLEDGE",
+    "questionEn": "What is the largest ocean on Earth?",
+    "questionHi": "पृथ्वी का सबसे बड़ा महासागर कौन सा है?",
+    "optionsEn": ["Atlantic Ocean", "Indian Ocean", "Pacific Ocean", "Arctic Ocean"],
+    "optionsHi": ["अटलांटिक महासागर", "हिंद महासागर", "प्रशांत महासागर", "आर्कटिक महासागर"],
+    "correctIndex": 2,
+    "explanationEn": "The Pacific Ocean covers about one-third of Earth's surface.",
+    "explanationHi": "प्रशांत महासागर पृथ्वी की लगभग एक-तिहाई सतह को कवर करता है।"
+  },
+  {
+    "id": "gk_03",
+    "category": "GENERAL_KNOWLEDGE",
+    "questionEn": "Which gas do plants absorb during photosynthesis?",
+    "questionHi": "प्रकाश संश्लेषण के दौरान पौधे कौन सी गैस सोखते हैं?",
+    "optionsEn": ["Oxygen", "Nitrogen", "Carbon Dioxide", "Hydrogen"],
+    "optionsHi": ["ऑक्सीजन", "नाइट्रोजन", "कार्बन डाइऑक्साइड", "हाइड्रोजन"],
+    "correctIndex": 2,
+    "explanationEn": "Plants take in carbon dioxide and release oxygen using sunlight.",
+    "explanationHi": "पौधे धूप में कार्बन डाइऑक्साइड लेकर ऑक्सीजन छोड़ते हैं।"
+  },
+  {
+    "id": "gk_04",
+    "category": "GENERAL_KNOWLEDGE",
+    "questionEn": "Who painted the famous artwork 'Mona Lisa'?",
+    "questionHi": "प्रसिद्ध पेंटिंग 'मोना लिसा' किसने बनाई थी?",
+    "optionsEn": ["Pablo Picasso", "Vincent van Gogh", "Leonardo da Vinci", "Michelangelo"],
+    "optionsHi": ["पाब्लो पिकासो", "विंसेंट वैन गॉग", "लियोनार्डो दा विंची", "माइकल एंजेलो"],
+    "correctIndex": 2,
+    "explanationEn": "Leonardo da Vinci painted it in the early 1500s; it hangs in the Louvre.",
+    "explanationHi": "लियोनार्डो दा विंची ने इसे 1500 के दशक की शुरुआत में बनाया था।"
+  },
+  {
+    "id": "gk_05",
+    "category": "GENERAL_KNOWLEDGE",
+    "questionEn": "What is the currency of Japan?",
+    "questionHi": "जापान की मुद्रा क्या है?",
+    "optionsEn": ["Won", "Yuan", "Yen", "Ringgit"],
+    "optionsHi": ["वॉन", "युआन", "येन", "रिंगगिट"],
+    "correctIndex": 2,
+    "explanationEn": "The Japanese Yen (¥) is one of the world's most traded currencies.",
+    "explanationHi": "जापानी येन (¥) दुनिया की सबसे अधिक उपयोग की जाने वाली मुद्राओं में से एक है।"
+  },
+  {
+    "id": "gk_06",
+    "category": "GENERAL_KNOWLEDGE",
+    "questionEn": "How many continents are there on Earth?",
+    "questionHi": "पृथ्वी पर कुल कितने महाद्वीप हैं?",
+    "optionsEn": ["5", "6", "7", "8"],
+    "optionsHi": ["5", "6", "7", "8"],
+    "correctIndex": 2,
+    "explanationEn": "Asia, Africa, Europe, North America, South America, Australia, and Antarctica.",
+    "explanationHi": "एशिया, अफ्रीका, यूरोप, उत्तर व दक्षिण अमेरिका, ऑस्ट्रेलिया और अंटार्कटिका।"
+  },
+  {
+    "id": "gk_07",
+    "category": "GENERAL_KNOWLEDGE",
+    "questionEn": "Which is the smallest bone in the human body?",
+    "questionHi": "मानव शरीर की सबसे छोटी हड्डी कौन सी है?",
+    "optionsEn": ["Stapes", "Femur", "Radius", "Tibia"],
+    "optionsHi": ["स्टेप्स", "फीमर", "रेडियस", "टिबिया"],
+    "correctIndex": 0,
+    "explanationEn": "The stapes (stirrup) sits inside the middle ear and is ~3 mm long.",
+    "explanationHi": "स्टेप्स कान के अंदर होती है और लगभग 3 मिमी लंबी होती है।"
+  },
+  {
+    "id": "gk_08",
+    "category": "GENERAL_KNOWLEDGE",
+    "questionEn": "Which country is known as the Land of the Rising Sun?",
+    "questionHi": "किस देश को 'उगते सूरज की भूमि' कहा जाता है?",
+    "optionsEn": ["Thailand", "South Korea", "Japan", "Australia"],
+    "optionsHi": ["थाईलैंड", "दक्षिण कोरिया", "जापान", "ऑस्ट्रेलिया"],
+    "correctIndex": 2,
+    "explanationEn": "Japan lies at the eastern edge of Asia where the sun rises early.",
+    "explanationHi": "जापान एशिया के पूर्वी छोर पर स्थित है, जहाँ सूरज सबसे पहले दिखता है।"
+  },
+  {
+    "id": "gk_09",
+    "category": "GENERAL_KNOWLEDGE",
+    "questionEn": "What is the chemical symbol for Gold?",
+    "questionHi": "सोने (Gold) का रासायनिक प्रतीक क्या है?",
+    "optionsEn": ["Gd", "Go", "Au", "Ag"],
+    "optionsHi": ["Gd", "Go", "Au", "Ag"],
+    "correctIndex": 2,
+    "explanationEn": "Au comes from the Latin word 'aurum', meaning shining dawn.",
+    "explanationHi": "Au लैटिन शब्द 'ऑरम' से आया है, जिसका अर्थ है चमकता हुआ सवेरा।"
+  },
+  {
+    "id": "gk_10",
+    "category": "GENERAL_KNOWLEDGE",
+    "questionEn": "Which river is the longest in the world?",
+    "questionHi": "दुनिया की सबसे लंबी नदी कौन सी है?",
+    "optionsEn": ["Amazon", "Nile", "Yangtze", "Ganga"],
+    "optionsHi": ["अमेज़न", "नील", "यांग्त्ज़ी", "गंगा"],
+    "correctIndex": 1,
+    "explanationEn": "The Nile flows roughly 6,650 km north through northeastern Africa.",
+    "explanationHi": "नील नदी लगभग 6,650 किमी तक उत्तर-पूर्वी अफ्रीका में बहती है।"
+  },
+  {
+    "id": "gk_11",
+    "category": "GENERAL_KNOWLEDGE",
+    "questionEn": "In which year did India become a Republic?",
+    "questionHi": "भारत किस वर्ष गणतंत्र बना था?",
+    "optionsEn": ["1947", "1948", "1950", "1952"],
+    "optionsHi": ["1947", "1948", "1950", "1952"],
+    "correctIndex": 2,
+    "explanationEn": "India's Constitution came into effect on January 26, 1950.",
+    "explanationHi": "भारत का संविधान 26 जनवरी 1950 को लागू हुआ था।"
+  },
+  {
+    "id": "gk_12",
+    "category": "GENERAL_KNOWLEDGE",
+    "questionEn": "Which instrument measures atmospheric pressure?",
+    "questionHi": "वायुमंडलीय दबाव को किस यंत्र से मापा जाता है?",
+    "optionsEn": ["Thermometer", "Barometer", "Hygrometer", "Anemometer"],
+    "optionsHi": ["थर्मामीटर", "बैरोमीटर", "हाइग्रोमीटर", "एनीमोमीटर"],
+    "correctIndex": 1,
+    "explanationEn": "A barometer tracks air pressure changes to help predict weather.",
+    "explanationHi": "बैरोमीटर हवा के दबाव को मापकर मौसम का अनुमान लगाने में मदद करता है।"
+  },
+  {
+    "id": "gk_13",
+    "category": "GENERAL_KNOWLEDGE",
+    "questionEn": "What is the hardest naturally occurring substance on Earth?",
+    "questionHi": "पृथ्वी पर प्राकृतिक रूप से पाया जाने वाला सबसे कठोर पदार्थ कौन सा है?",
+    "optionsEn": ["Quartz", "Diamond", "Titanium", "Granite"],
+    "optionsHi": ["क्वार्ट्ज़", "हीरा", "टाइटेनियम", "ग्रेनाइट"],
+    "correctIndex": 1,
+    "explanationEn": "Diamond scores 10 out of 10 on the Mohs hardness scale.",
+    "explanationHi": "हीरा मोह्स कठोरता पैमाने पर 10 में से 10 अंक प्राप्त करता है।"
+  },
+  {
+    "id": "gk_14",
+    "category": "GENERAL_KNOWLEDGE",
+    "questionEn": "Which desert is the largest hot desert in the world?",
+    "questionHi": "दुनिया का सबसे बड़ा गर्म रेगिस्तान कौन सा है?",
+    "optionsEn": ["Thar", "Gobi", "Sahara", "Kalahari"],
+    "optionsHi": ["थार", "गोबी", "सहारा", "कालाहारी"],
+    "correctIndex": 2,
+    "explanationEn": "The Sahara spans over 9 million sq km across northern Africa.",
+    "explanationHi": "सहारा रेगिस्तान उत्तरी अफ्रीका में 90 लाख वर्ग किमी से अधिक फैला है।"
+  },
+  {
+    "id": "gk_15",
+    "category": "GENERAL_KNOWLEDGE",
+    "questionEn": "How many players are on a standard basketball team on the court?",
+    "questionHi": "बास्केटबॉल मैच में एक टीम के कितने खिलाड़ी कोर्ट पर खेलते हैं?",
+    "optionsEn": ["4", "5", "6", "7"],
+    "optionsHi": ["4", "5", "6", "7"],
+    "correctIndex": 1,
+    "explanationEn": "Each team fields 5 active players on the court at a time.",
+    "explanationHi": "हर टीम से एक समय में 5 खिलाड़ी कोर्ट पर सक्रिय रहते हैं।"
+  },
+  {
+    "id": "gk_16",
+    "category": "GENERAL_KNOWLEDGE",
+    "questionEn": "What is the capital city of Australia?",
+    "questionHi": "ऑस्ट्रेलिया की राजधानी क्या है?",
+    "optionsEn": ["Sydney", "Melbourne", "Canberra", "Perth"],
+    "optionsHi": ["सिडनी", "मेलबर्न", "कैनबरा", "पर्थ"],
+    "correctIndex": 2,
+    "explanationEn": "Canberra was purpose-built between Sydney and Melbourne as the capital.",
+    "explanationHi": "कैनबरा को सिडनी और मेलबर्न के बीच राजधानी के रूप में बसाया गया था।"
+  },
+  {
+    "id": "gk_17",
+    "category": "GENERAL_KNOWLEDGE",
+    "questionEn": "Which organ pumps blood throughout the human body?",
+    "questionHi": "मानव शरीर में रक्त को पंप करने वाला अंग कौन सा है?",
+    "optionsEn": ["Lungs", "Brain", "Heart", "Liver"],
+    "optionsHi": ["फेफड़े", "मस्तिष्क", "हृदय", "यकृत"],
+    "correctIndex": 2,
+    "explanationEn": "The heart beats roughly 100,000 times a day to circulate blood.",
+    "explanationHi": "हृदय रक्त संचार के लिए प्रतिदिन लगभग 1,00,000 बार धड़कता है।"
+  },
+  {
+    "id": "gk_18",
+    "category": "GENERAL_KNOWLEDGE",
+    "questionEn": "Which element is the most abundant in Earth's atmosphere?",
+    "questionHi": "पृथ्वी के वायुमंडल में सबसे अधिक मात्रा में कौन सी गैस पाई जाती है?",
+    "optionsEn": ["Oxygen", "Argon", "Nitrogen", "Carbon Dioxide"],
+    "optionsHi": ["ऑक्सीजन", "आर्गन", "नाइट्रोजन", "कार्बन डाइऑक्साइड"],
+    "correctIndex": 2,
+    "explanationEn": "Nitrogen makes up roughly 78% of the air we breathe.",
+    "explanationHi": "हमारे वायुमंडल में लगभग 78% नाइट्रोजन गैस होती है।"
+  },
+  {
+    "id": "gk_19",
+    "category": "GENERAL_KNOWLEDGE",
+    "questionEn": "Which mountain range separates Europe and Asia?",
+    "questionHi": "कौन सी पर्वत श्रृंखला यूरोप और एशिया को अलग करती है?",
+    "optionsEn": ["Alps", "Ural", "Andes", "Rockies"],
+    "optionsHi": ["आल्प्स", "यूराल", "एंडीज़", "रॉकीज़"],
+    "correctIndex": 1,
+    "explanationEn": "The Ural Mountains stretch north-to-south across Russia.",
+    "explanationHi": "यूराल पर्वत रूस में उत्तर से दक्षिण तक फैला हुआ है।"
+  },
+  {
+    "id": "gk_20",
+    "category": "GENERAL_KNOWLEDGE",
+    "questionEn": "Who wrote the Indian national anthem 'Jana Gana Mana'?",
+    "questionHi": "भारत का राष्ट्रगान 'जन गण मन' किसने लिखा था?",
+    "optionsEn": ["Bankim Chandra Chatterjee", "Rabindranath Tagore", "Sarojini Naidu", "Mahatma Gandhi"],
+    "optionsHi": ["बंकिम चंद्र चटर्जी", "रवींद्रनाथ टैगोर", "सरोजिनी नायडू", "महात्मा गांधी"],
+    "correctIndex": 1,
+    "explanationEn": "Nobel laureate Rabindranath Tagore composed it originally in Bengali.",
+    "explanationHi": "नोबेल विजेता रवींद्रनाथ टैगोर ने इसे मूल रूप से बांग्ला में लिखा था।"
+  }
+]

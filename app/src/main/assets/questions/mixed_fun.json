@@ -1,0 +1,222 @@
+[
+  {
+    "id": "mf_01",
+    "category": "MIXED_FUN",
+    "questionEn": "Which food is famously known as the 'King of Fruits' in India?",
+    "questionHi": "भारत में 'फलों का राजा' किस फल को कहा जाता है?",
+    "optionsEn": ["Banana", "Apple", "Mango", "Litchi"],
+    "optionsHi": ["केला", "सेब", "आम", "लीची"],
+    "correctIndex": 2,
+    "explanationEn": "Alphonso, Dasheri, and Langra make Mango India's favorite summer king.",
+    "explanationHi": "हापुस, दशहरी और लंगड़ा जैसे आम इसे भारत का सबसे प्रिय फल बनाते हैं।"
+  },
+  {
+    "id": "mf_02",
+    "category": "MIXED_FUN",
+    "questionEn": "Which animal can sleep standing up?",
+    "questionHi": "इनमें से कौन सा जानवर खड़े-खड़े सो सकता है?",
+    "optionsEn": ["Lion", "Horse", "Cat", "Dog"],
+    "optionsHi": ["शेर", "घोड़ा", "बिल्ली", "कुत्ता"],
+    "correctIndex": 1,
+    "explanationEn": "Horses have a special 'stay apparatus' that locks their legs safely.",
+    "explanationHi": "घोड़े अपने पैरों के जोड़ों को लॉक करके आराम से खड़े-खड़े सो सकते हैं।"
+  },
+  {
+    "id": "mf_03",
+    "category": "MIXED_FUN",
+    "questionEn": "Which color does mixing blue and yellow produce?",
+    "questionHi": "नीले और पीले रंग को मिलाने पर कौन सा रंग बनता है?",
+    "optionsEn": ["Purple", "Orange", "Green", "Pink"],
+    "optionsHi": ["बैंगनी", "नारंगी", "हरा", "गुलाबी"],
+    "correctIndex": 2,
+    "explanationEn": "Blue + Yellow creates vibrant Green in classic paint mixing.",
+    "explanationHi": "नीला और पीला रंग मिलकर हरा रंग बनाते हैं।"
+  },
+  {
+    "id": "mf_04",
+    "category": "MIXED_FUN",
+    "questionEn": "How many hearts does an octopus have?",
+    "questionHi": "एक ऑक्टोपस के कितने दिल (hearts) होते हैं?",
+    "optionsEn": ["1", "2", "3", "4"],
+    "optionsHi": ["1", "2", "3", "4"],
+    "correctIndex": 2,
+    "explanationEn": "Two pump blood to its gills and one pumps to the rest of its body.",
+    "explanationHi": "दो दिल गलफड़ों में और एक पूरे शरीर में खून पंप करता है।"
+  },
+  {
+    "id": "mf_05",
+    "category": "MIXED_FUN",
+    "questionEn": "Which Indian city is famous as the 'Pink City'?",
+    "questionHi": "भारत के किस शहर को 'गुलाबी नगरी' (Pink City) कहा जाता है?",
+    "optionsEn": ["Udaipur", "Jaipur", "Jodhpur", "Bikaner"],
+    "optionsHi": ["उदयपुर", "जयपुर", "जोधपुर", "बीकानेर"],
+    "correctIndex": 1,
+    "explanationEn": "Jaipur's old city buildings were painted terracotta pink in 1876.",
+    "explanationHi": "1876 में स्वागत के लिए जयपुर की इमारतों को गुलाबी रंग से रंगा गया था।"
+  },
+  {
+    "id": "mf_06",
+    "category": "MIXED_FUN",
+    "questionEn": "Which popular board game uses 'Chance' and 'Community Chest' cards?",
+    "questionHi": "किस बोर्ड गेम में 'चांस' और 'कम्युनिटी चेस्ट' कार्ड होते हैं?",
+    "optionsEn": ["Ludo", "Chess", "Monopoly", "Scrabble"],
+    "optionsHi": ["लूडो", "शतरंज", "मोनोपॉली", "स्क्रैबल"],
+    "correctIndex": 2,
+    "explanationEn": "Classic Monopoly challenges players to buy streets and avoid jail.",
+    "explanationHi": "मोनोपॉली (व्यापार) में खिलाड़ी प्रॉपर्टी खरीदकर जीतते हैं।"
+  },
+  {
+    "id": "mf_07",
+    "category": "MIXED_FUN",
+    "questionEn": "What is the only mammal capable of true sustained flight?",
+    "questionHi": "कौन सा स्तनधारी (mammal) वास्तव में लगातार उड़ सकता है?",
+    "optionsEn": ["Flying squirrel", "Bat", "Penguin", "Ostrich"],
+    "optionsHi": ["उड़ने वाली गिलहरी", "चमगादड़", "पेंगुइन", "शुतुरमुर्ग"],
+    "correctIndex": 1,
+    "explanationEn": "Bats have winged hands and fly just like birds.",
+    "explanationHi": "चमगादड़ पंखों वाले हाथों की मदद से सचमुच उड़ सकते हैं।"
+  },
+  {
+    "id": "mf_08",
+    "category": "MIXED_FUN",
+    "questionEn": "Which Italian dish is topped with tomato sauce and mozzarella cheese?",
+    "questionHi": "टमाटर सॉस और मोज़रेला चीज़ से बनी मशहूर इटालियन डिश कौन सी है?",
+    "optionsEn": ["Sushi", "Taco", "Pizza", "Dim Sum"],
+    "optionsHi": ["सुशी", "टाको", "पिज़्ज़ा", "डिम सम"],
+    "correctIndex": 2,
+    "explanationEn": "Neapolitan Margherita pizza was named after Queen Margherita in 1889.",
+    "explanationHi": "मशहूर मार्गेरिटा पिज़्ज़ा का जन्म इटली के नेपल्स शहर में हुआ था।"
+  },
+  {
+    "id": "mf_09",
+    "category": "MIXED_FUN",
+    "questionEn": "Which fast food snack is traditionally called 'Golgappa' in Delhi?",
+    "questionHi": "दिल्ली में जिस चटपटे स्नैक को 'गोलगप्पा' कहते हैं, मुंबई में उसे क्या कहते हैं?",
+    "optionsEn": ["Vada Pav", "Pani Puri", "Samosa", "Dhokla"],
+    "optionsHi": ["वड़ा पाव", "पानी पूरी", "समोसा", "ढोकला"],
+    "correctIndex": 1,
+    "explanationEn": "Same crunchy magic: Golgappa in Delhi, Pani Puri in Mumbai, Puchka in Kolkata!",
+    "explanationHi": "दिल्ली में गोलगप्पा, मुंबई में पानी पूरी और कोलकाता में पुचका!"
+  },
+  {
+    "id": "mf_10",
+    "category": "MIXED_FUN",
+    "questionEn": "How many squares are there on a standard chessboard?",
+    "questionHi": "शतरंज (Chess) के बोर्ड पर कुल कितने खाने (squares) होते हैं?",
+    "optionsEn": ["48", "56", "64", "72"],
+    "optionsHi": ["48", "56", "64", "72"],
+    "correctIndex": 2,
+    "explanationEn": "An 8×8 grid gives 64 alternating light and dark squares.",
+    "explanationHi": "8×8 के ग्रिड में कुल 64 काले और सफेद खाने होते हैं।"
+  },
+  {
+    "id": "mf_11",
+    "category": "MIXED_FUN",
+    "questionEn": "Which fruit keeps its seeds on the outside?",
+    "questionHi": "किस फल के बीज उसके बाहर की तरफ होते हैं?",
+    "optionsEn": ["Orange", "Strawberry", "Kiwi", "Papaya"],
+    "optionsHi": ["संतरा", "स्ट्रॉबेरी", "कीवी", "पपीता"],
+    "correctIndex": 1,
+    "explanationEn": "An average strawberry carries around 200 tiny seeds on its skin.",
+    "explanationHi": "एक स्ट्रॉबेरी की बाहरी सतह पर लगभग 200 छोटे बीज होते हैं।"
+  },
+  {
+    "id": "mf_12",
+    "category": "MIXED_FUN",
+    "questionEn": "Which video game character loves collecting gold coins and rescuing Princess Peach?",
+    "questionHi": "कौन सा वीडियो गेम किरदार सिक्के इकट्ठा करके प्रिंसेस पीच को बचाता है?",
+    "optionsEn": ["Sonic", "Mario", "Pac-Man", "Link"],
+    "optionsHi": ["सोनिक", "मारियो", "पैक-मैन", "लिंक"],
+    "correctIndex": 1,
+    "explanationEn": "Super Mario has been Nintendo's beloved mascot since the 1980s.",
+    "explanationHi": "सुपर मारियो 1980 के दशक से निनटेंडो का सबसे मशहूर हीरो है।"
+  },
+  {
+    "id": "mf_13",
+    "category": "MIXED_FUN",
+    "questionEn": "What is the national animal of India?",
+    "questionHi": "भारत का राष्ट्रीय पशु क्या है?",
+    "optionsEn": ["Asiatic Lion", "Bengal Tiger", "Elephant", "Leopard"],
+    "optionsHi": ["एशियाई शेर", "बंगाल टाइगर (बाघ)", "हाथी", "तेंदुआ"],
+    "correctIndex": 1,
+    "explanationEn": "The Royal Bengal Tiger stands for strength, grace, and agility.",
+    "explanationHi": "रॉयल बंगाल टाइगर शक्ति, साहस और फुर्ती का प्रतीक है।"
+  },
+  {
+    "id": "mf_14",
+    "category": "MIXED_FUN",
+    "questionEn": "Which natural food never spoils even after thousands of years?",
+    "questionHi": "कौन सा प्राकृतिक खाद्य पदार्थ हजारों साल तक खराब नहीं होता?",
+    "optionsEn": ["Milk", "Honey", "Bread", "Butter"],
+    "optionsHi": ["दूध", "शहद", "ब्रेड", "मक्खन"],
+    "correctIndex": 1,
+    "explanationEn": "Low moisture and natural acidity keep sealed honey edible forever.",
+    "explanationHi": "कम नमी और प्राकृतिक अम्लता के कारण शहद कभी खराब नहीं होता।"
+  },
+  {
+    "id": "mf_15",
+    "category": "MIXED_FUN",
+    "questionEn": "In Ludo, what number must you roll to free a token from home?",
+    "questionHi": "लूडो में घर से गोटी बाहर निकालने के लिए पासे पर कौन सी संख्या चाहिए?",
+    "optionsEn": ["1", "3", "5", "6"],
+    "optionsHi": ["1", "3", "5", "6"],
+    "correctIndex": 3,
+    "explanationEn": "Rolling a 6 opens the yard and grants you an extra bonus turn!",
+    "explanationHi": "6 आने पर गोटी खुलती है और आपको एक अतिरिक्त बारी भी मिलती है।"
+  },
+  {
+    "id": "mf_16",
+    "category": "MIXED_FUN",
+    "questionEn": "Which animal is the tallest living creature on land?",
+    "questionHi": "ज़मीन पर रहने वाला दुनिया का सबसे ऊँचा जानवर कौन सा है?",
+    "optionsEn": ["Elephant", "Giraffe", "Camel", "Moose"],
+    "optionsHi": ["हाथी", "जिराफ़", "ऊँट", "मूस"],
+    "correctIndex": 1,
+    "explanationEn": "Adult giraffes can tower up to 5.5 meters (18 feet) tall.",
+    "explanationHi": "एक वयस्क जिराफ़ की ऊँचाई लगभग 18 फ़ीट तक हो सकती है।"
+  },
+  {
+    "id": "mf_17",
+    "category": "MIXED_FUN",
+    "questionEn": "Which sweet Indian festival is known as the Festival of Lights?",
+    "questionHi": "रोशनी के त्योहार (Festival of Lights) के नाम से किसे जाना जाता है?",
+    "optionsEn": ["Holi", "Diwali", "Eid", "Pongal"],
+    "optionsHi": ["होली", "दिवाली", "ईद", "पोंगल"],
+    "correctIndex": 1,
+    "explanationEn": "Homes glow with diyas, rangoli, and sweets during Diwali.",
+    "explanationHi": "दिवाली पर घर दीयों, रंगोली और मिठाइयों से जगमगा उठते हैं।"
+  },
+  {
+    "id": "mf_18",
+    "category": "MIXED_FUN",
+    "questionEn": "How many colors are there in a classic rainbow?",
+    "questionHi": "एक सामान्य इंद्रधनुष (Rainbow) में कितने रंग होते हैं?",
+    "optionsEn": ["5", "6", "7", "8"],
+    "optionsHi": ["5", "6", "7", "8"],
+    "correctIndex": 2,
+    "explanationEn": "Remember VIBGYOR: Violet, Indigo, Blue, Green, Yellow, Orange, Red.",
+    "explanationHi": "याद रखें VIBGYOR — कुल सात खूबसूरत रंग होते हैं।"
+  },
+  {
+    "id": "mf_19",
+    "category": "MIXED_FUN",
+    "questionEn": "Which spice gives Indian curry its bright golden-yellow color?",
+    "questionHi": "भारतीय करी को सुनहरा पीला रंग कौन सा मसाला देता है?",
+    "optionsEn": ["Cumin", "Turmeric", "Cardamom", "Clove"],
+    "optionsHi": ["जीरा", "हल्दी", "इलायची", "लौंग"],
+    "correctIndex": 1,
+    "explanationEn": "Curcumin inside turmeric creates that warm golden tint.",
+    "explanationHi": "हल्दी में मौजूद करक्यूमिन इसे सुनहरा रंग और गुण देता है।"
+  },
+  {
+    "id": "mf_20",
+    "category": "MIXED_FUN",
+    "questionEn": "Which bird is famous for mimicking human speech?",
+    "questionHi": "कौन सा पक्षी इंसान की आवाज़ की नकल करने के लिए मशहूर है?",
+    "optionsEn": ["Peacock", "Parrot", "Eagle", "Swan"],
+    "optionsHi": ["मोर", "तोता", "बाज़", "हंस"],
+    "correctIndex": 1,
+    "explanationEn": "Parrots have specialized vocal organs that mimic voices brilliantly.",
+    "explanationHi": "तोता अपनी खास आवाज़ प्रणाली से इंसानी शब्दों की नकल कर लेता है।"
+  }
+]
