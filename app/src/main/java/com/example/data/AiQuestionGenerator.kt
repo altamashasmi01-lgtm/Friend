@@ -227,9 +227,12 @@ class AiQuestionGenerator {
         val typeName = e::class.simpleName ?: "Error"
         val detail = e.message?.trim().orEmpty()
         val raw = detail.lowercase()
+        val isAppCheckError = "app check" in raw || "403" in raw || "attestation" in raw || "permission" in raw
         val friendly = when {
-            "app check" in raw || "403" in raw || "attestation" in raw || "permission" in raw ->
-                "AI blocked (403): $detail"
+            isAppCheckError -> {
+                val diag = probeAppCheckToken(forceRefresh = true)
+                "AI blocked (403): $detail\n[$diag]"
+            }
             "quota" in raw || "429" in raw || "resource_exhausted" in raw ->
                 "AI quota busy (429): $detail"
             "safety" in raw || "blocked" in raw ->
