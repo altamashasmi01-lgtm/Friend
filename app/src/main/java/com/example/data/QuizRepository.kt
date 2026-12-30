@@ -237,7 +237,7 @@ class QuizRepository(
         category: QuizCategory,
         questionIds: List<String>,
         questionCount: Int = 10,
-        secondsPerQuestion: Int = 15
+        secondsPerQuestion: Int = 30
     ): Result<String> {
         var roomPath = "rooms"
         return try {
@@ -495,7 +495,8 @@ class QuizRepository(
             val remainingSec = ((secondsPerQuestion * 1000L - clampedResponse).coerceAtLeast(0L)) / 1000f
             val pointsEarned = if (isCorrect) {
                 val base = 1000
-                val speedBonus = (remainingSec * 35f).roundToInt().coerceIn(0, 525)
+                val ratio = (remainingSec / secondsPerQuestion.coerceAtLeast(1).toFloat()).coerceIn(0f, 1f)
+                val speedBonus = (ratio * 525f).roundToInt().coerceIn(0, 525)
                 base + speedBonus
             } else 0
             val newStreak = if (isCorrect) currentPlayer.streak + 1 else 0

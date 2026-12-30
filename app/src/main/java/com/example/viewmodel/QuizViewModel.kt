@@ -52,7 +52,7 @@ data class QuizUiState(
     val previousRanks: Map<String, Int> = emptyMap(),
     val messages: List<ChatMessage> = emptyList(),
     val activeQuestions: List<QuizQuestion> = emptyList(),
-    val remainingSeconds: Float = 15f,
+    val remainingSeconds: Float = 30f,
     val selectedOptionForCurrentQ: Int? = null,
     val answeredQuestionIndex: Int = -1,
     val lastPointsDelta: Int = 0,
@@ -244,7 +244,7 @@ class QuizViewModel(
                 category = state.selectedCategory,
                 questionIds = questionIds,
                 questionCount = 10,
-                secondsPerQuestion = 15
+                secondsPerQuestion = 30
             ).onSuccess { code ->
                 attachToRoom(code)
             }.onFailure { err ->

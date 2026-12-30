@@ -183,7 +183,7 @@ fun AuthScreen(
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         FeatureChip(Icons.Rounded.Groups, if (language == AppLanguage.HI) "2–6 दोस्त" else "2–6 Friends", ElectricCyan)
-                        FeatureChip(Icons.Rounded.Speed, if (language == AppLanguage.HI) "15 से. टाइमर" else "15s Speed Bonus", ElectricViolet)
+                        FeatureChip(Icons.Rounded.Speed, if (language == AppLanguage.HI) "30 से. टाइमर" else "30s Speed Bonus", ElectricViolet)
                         FeatureChip(Icons.Rounded.Translate, if (language == AppLanguage.HI) "100 हिंदी/ENG" else "100 EN/HI Qs", EmeraldSuccess)
                     }
                 }

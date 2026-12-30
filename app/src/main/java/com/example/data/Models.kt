@@ -220,7 +220,7 @@ data class Room(
     val hostName: String = "",
     val category: String = QuizCategory.GENERAL_KNOWLEDGE.name,
     val questionCount: Int = 10,
-    val secondsPerQuestion: Int = 15,
+    val secondsPerQuestion: Int = 30,
     val questionIds: List<String> = emptyList(),
     val status: String = RoomStatus.LOBBY.name,
     val currentQuestionIndex: Int = 0,
