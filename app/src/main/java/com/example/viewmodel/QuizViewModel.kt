@@ -513,7 +513,7 @@ class QuizViewModel(
             _uiState.update { it.copy(isBusy = true, statusBanner = null) }
             if (state.questionMode == QuestionSourceMode.AI_FRESH) {
                 _uiState.update { it.copy(isGeneratingAiQuestions = true) }
-                val avoidPrompts = state.activeQuestions.map { it.questionEn }
+                val avoidPrompts = state.activeQuestions.map { it.questionHi.ifBlank { it.questionEn } }
                 val aiResult = aiGenerator.generateFreshQuestions(
                     category = room.categoryEnum(),
                     count = room.questionCount,

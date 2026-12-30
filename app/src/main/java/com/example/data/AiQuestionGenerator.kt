@@ -44,22 +44,22 @@ class AiQuestionGenerator {
             "questions" to Schema.array(
                 items = Schema.obj(
                     properties = mapOf(
-                        "questionEn" to Schema.string(description = "Short, clear MCQ question in English"),
-                        "questionHi" to Schema.string(description = "Accurate Hindi (Devanagari) translation of the question"),
+                        "questionEn" to Schema.string(description = "Hilarious desi Hinglish (Roman script) roast MCQ question strictly about the friends"),
+                        "questionHi" to Schema.string(description = "Same hilarious desi Hindi/Hinglish (Devanagari script) roast MCQ question strictly about the friends"),
                         "optionsEn" to Schema.array(
                             items = Schema.string(),
-                            description = "Exactly 4 distinct English options"
+                            description = "Exactly 4 funny, distinct Roman Hinglish options"
                         ),
                         "optionsHi" to Schema.array(
                             items = Schema.string(),
-                            description = "Exactly 4 corresponding Hindi options in the exact same order"
+                            description = "Exactly 4 corresponding Devanagari Hindi/Hinglish options in the exact same order"
                         ),
-                        "correctIndex" to Schema.integer(description = "Zero-based index (0, 1, 2, or 3) of the single correct answer"),
-                        "explanationEn" to Schema.string(description = "Crisp 1-line factual explanation in English"),
-                        "explanationHi" to Schema.string(description = "Crisp 1-line factual explanation in Hindi (Devanagari)")
+                        "correctIndex" to Schema.integer(description = "Zero-based index (0, 1, 2, or 3) of the 1 hilarious correct answer"),
+                        "explanationEn" to Schema.string(description = "Crisp 1-line funny punchline/roast explanation in Roman Hinglish"),
+                        "explanationHi" to Schema.string(description = "Crisp 1-line funny punchline/roast explanation in Devanagari Hindi/Hinglish")
                     )
                 ),
-                description = "List of unique bilingual quiz questions"
+                description = "List of fresh, unpredictable boys-group roast quiz questions"
             )
         )
     )
@@ -122,24 +122,48 @@ class AiQuestionGenerator {
         roundNumber: Int = 1
     ): Result<List<QuizQuestion>> = try {
         val avoidBlock = if (avoidPrompts.isNotEmpty()) {
-            val snippets = avoidPrompts.takeLast(16).joinToString("; ") { it.take(50) }
-            "Do NOT repeat or closely paraphrase any of these recent topics/questions: $snippets."
+            val snippets = avoidPrompts.takeLast(16).joinToString("; ") { it.take(55) }
+            "Do NOT repeat the same joke structure, scenario, or wording as these recent questions: $snippets."
         } else {
-            "Pick fresh, creative, lesser-asked trivia that friends love to debate."
+            "Use totally different scenarios (WhatsApp chat leak, chai tapri debate, fake award show, breaking news, night call, doctor report, astrological prediction, courtroom trial, excuse note, etc.)."
         }
 
+        val scenarioTwist = listOf(
+            "WhatsApp group leak & late-night typing drama",
+            "Breaking news studio debate & fake press conference",
+            "Chai tapri panchayat & emotional courtroom hearing",
+            "Annual boys-group awards & brutally honest report cards",
+            "Secret diary entry & future horoscope predictions",
+            "Emergency hotline call & hilarious excuse generator",
+            "Fake reality show elimination & savage roast battle",
+            "CCTV footage leak & mohalla aunties gossip report"
+        ).random()
+
         val prompt = """
-            Generate exactly $count brand-new, fun, factually 100% accurate multiple-choice quiz questions for a friends battle game in category "${category.titleEn}".
+            You are the MOST savage, ruthless-yet-friendly Hindi roast-master quiz generator made purely for "बॉयज की फुल खिल्सानी, ज़बरदस्त रोस्ट और गजब बकचोदी".
+            Generate exactly $count completely fresh, laugh-out-loud, savage, unpredictable multiple-choice roast questions.
             Round seed: ${roundNumber}_${Random.nextInt(10000, 99999)}.
+            Creative angle hint for variety: $scenarioTwist (mix with other wild angles across questions).
             $avoidBlock
-            Requirements:
-            - Every question must be entertaining for a group of Indian friends aged 18-35.
-            - Provide natural, accurate English AND natural Hindi (Devanagari script).
-            - Each question has exactly 4 plausible, distinct options in English and 4 matching options in Hindi in the SAME order.
-            - Never use positional options like "All of the above", "None of the above", or "Both A and B", and never refer to option letters in explanations.
-            - Vary correctIndex across 0, 1, 2, and 3 (never default to 0) and ensure it is unambiguously correct.
-            - Balance difficulty: 4 easy/fun, 4 medium, 2 clever/surprising.
-            - Give a crisp 1-line explanation in both English and Hindi.
+
+            STRICT RULES:
+            1. NEVER generate boring questions about video games, sports, movies, coding, history, or general knowledge.
+            2. NEVER mention सनन (Sanan/Sana), अल्तमश (Altamash), आसिफ (Asif), or राजनीति/मोदी.
+            3. Every single question MUST be a razor-sharp, hilarious, savage roast revolving ONLY around the friends below. Spread questions evenly across ALL 4 characters/pairs (no single one dominates).
+            4. Comedy standard: Make every question feel like a viral WhatsApp group burn — brutal honesty, dramatic exaggeration, iconic one-liners, and unexpected punchlines! ZERO soft or boring questions. Keep it strictly friendly banter (no hateful slurs, threats, or explicit sexual content).
+            5. Output BOTH:
+               - questionHi, optionsHi, explanationHi in punchy, natural casual Hindi/Hinglish (Devanagari script)
+               - questionEn, optionsEn, explanationEn as the exact matching punchy casual Hinglish (Roman script) version (same 4 options in the EXACT same order)
+            6. Make ALL 4 options hilarious, roast-heavy, and believable for the group, with 1 ultimate savage "correct" answer.
+            7. Never use positional options like "All of the above", "None of the above", "Both A and B", "उपर्युक्त सभी", or "इनमें से कोई नहीं", and never refer to option letters A/B/C/D in options or explanations.
+            8. Vary correctIndex across 0, 1, 2, and 3 (never default to 0).
+            9. Keep each question under 180 characters, each option under 70 characters, and each explanation (savage 1-line punchline/burn) under 150 characters.
+
+            ONLY USE THESE CHARACTERS & INSIDE JOKES:
+            - धर्मेंद्र (Dharmendra) और उसकी बंदी अजमेरी (Ajmeri): धर्मेंद्र का कितना गंदा कटा, अजमेरी के सामने उसकी बेइज्जती, 2 बजे रात की ओवरथिंकिंग, रोने वाले सैड स्टेटस, डिलीटेड मैसेज, और "आई एम फाइन भाई" वाला झूठा रिकवरी ड्रामा।
+            - श्लोक "टावर" (Shlok / Tower): इसकी खंभे जैसी हाइट और "टावर" निकनेम पर खतरनाक रोस्ट — फ्री 5G सिग्नल, पंखे/छत से सिर टकराना, हवाई जहाज़ को रास्ता दिखाना, बादलों का मौसम बताना, और नीचे खड़े दोस्तों को दूरबीन से देखना।
+            - आशिर (Ashir) और उसकी बंदी फरीदा (Farida): फरीदा के एक "हम्म" पर आशिर का हिल जाना, हीरो बनने के चक्कर में फुल कचरा होना, नकली अमीर/रोमांटिक डायलॉग, और दोनों का हद से ज़्यादा फिल्मी ड्रामा।
+            - निहाल (Nihal): ग्रुप का घोषित "सस्ता ड्रामा और ओवर-एक्टिंग किंग" — हर अनजान मैसेज पर दिल दे बैठना, घटिया फ्लर्टिंग, ताबड़तोड़ फिल्मी पंच जो हमेशा उल्टे पड़ते हैं, और 0% रिज़ (rizz) के साथ 100% कॉन्फिडेंस वाली बकचोदी।
         """.trimIndent()
 
         val rawJson = runWithFallback { model ->
@@ -166,10 +190,10 @@ class AiQuestionGenerator {
             if (optsEnArr.length() != 4 || optsHiArr.length() != 4) continue
             val optsEn = List(4) { idx -> optsEnArr.getString(idx).trim().take(120) }
             val optsHi = List(4) { idx -> optsHiArr.getString(idx).trim().take(120) }
-            val qEn = obj.getString("questionEn").trim().take(280)
-            val qHi = obj.getString("questionHi").trim().take(280)
-            val expEn = obj.getString("explanationEn").trim().take(220)
-            val expHi = obj.getString("explanationHi").trim().take(220)
+            val qEn = obj.getString("questionEn").trim().take(240)
+            val qHi = obj.getString("questionHi").trim().take(240)
+            val expEn = obj.getString("explanationEn").trim().take(180)
+            val expHi = obj.getString("explanationHi").trim().take(180)
             val correctIdx = obj.getInt("correctIndex").coerceIn(0, 3)
 
             if (qEn.isNotEmpty() && qHi.isNotEmpty() && optsEn.all { it.isNotEmpty() } && optsHi.all { it.isNotEmpty() }) {

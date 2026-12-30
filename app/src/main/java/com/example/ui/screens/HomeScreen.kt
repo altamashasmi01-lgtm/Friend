@@ -492,8 +492,8 @@ fun QuestionModeSelector(
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             ModeOptionPill(
-                title = if (isHi) "AI नए सवाल" else "AI Unlimited",
-                subtitle = if (isHi) "हर बार बिल्कुल नए" else "Never repeats",
+                title = if (isHi) "बॉयज रोस्ट AI" else "Boys Roast AI",
+                subtitle = if (isHi) "अनलिमिटेड खिल्सानी" else "Unlimited teasing",
                 icon = Icons.Rounded.AutoAwesome,
                 accent = ElectricCyan,
                 selected = selectedMode == QuestionSourceMode.AI_FRESH,
@@ -502,8 +502,8 @@ fun QuestionModeSelector(
                 modifier = Modifier.weight(1f)
             )
             ModeOptionPill(
-                title = if (isHi) "क्लासिक बैंक" else "Classic Bank",
-                subtitle = if (isHi) "$unseenInCategory/$totalInCategory नए बाकी" else "$unseenInCategory/$totalInCategory fresh",
+                title = if (isHi) "क्लासिक रोस्ट" else "Classic Roast",
+                subtitle = if (isHi) "$unseenInCategory/$totalInCategory रोस्ट बाकी" else "$unseenInCategory/$totalInCategory roast Qs",
                 icon = Icons.Rounded.MenuBook,
                 accent = WarmGold,
                 selected = selectedMode == QuestionSourceMode.CLASSIC_BANK,
