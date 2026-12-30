@@ -37,11 +37,11 @@ data class QuizUiState(
     val displayName: String = "",
     val avatarId: String = "bolt",
     val selectedCategory: QuizCategory = QuizCategory.MIXED_FUN,
-    val questionMode: QuestionSourceMode = QuestionSourceMode.AI_FRESH,
+    val questionMode: QuestionSourceMode = QuestionSourceMode.CLASSIC_BANK,
     val seenQuestionCount: Int = 0,
-    val unseenInSelectedCategory: Int = 100,
-    val totalInSelectedCategory: Int = 100,
-    val totalBankQuestions: Int = 100,
+    val unseenInSelectedCategory: Int = 3000,
+    val totalInSelectedCategory: Int = 3000,
+    val totalBankQuestions: Int = 3000,
     val isGeneratingAiQuestions: Boolean = false,
     val joinCodeInput: String = "",
     val isBusy: Boolean = false,
@@ -185,9 +185,9 @@ class QuizViewModel(
         refreshAntiRepeatCounts()
         setBanner(
             if (_uiState.value.language == AppLanguage.HI) {
-                "सवाल हिस्ट्री रीसेट हो गई — अब सभी 100 सवाल फिर से नए हैं!"
+                "सवाल हिस्ट्री रीसेट हो गई — अब सभी ${questionBank.totalCount()} रोस्ट सवाल फिर से नए हैं!"
             } else {
-                "Question history cleared — all 100 classic questions are fresh again!"
+                "Question history cleared — all ${questionBank.totalCount()} roast questions are fresh again!"
             }
         )
     }
