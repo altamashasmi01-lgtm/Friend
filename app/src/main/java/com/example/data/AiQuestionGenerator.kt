@@ -230,7 +230,7 @@ class AiQuestionGenerator {
         val isAppCheckError = "app check" in raw || "403" in raw || "attestation" in raw || "permission" in raw
         val friendly = when {
             isAppCheckError -> {
-                val diag = probeAppCheckToken(forceRefresh = true)
+                val diag = probeAppCheckToken(forceRefresh = false)
                 "AI blocked (403): $detail\n[$diag]"
             }
             "quota" in raw || "429" in raw || "resource_exhausted" in raw ->

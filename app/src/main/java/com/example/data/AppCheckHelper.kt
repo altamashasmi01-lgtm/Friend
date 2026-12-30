@@ -30,6 +30,9 @@ private var activeProvider: String = "UNSET"
 @Volatile
 private var activeInitStatus: String = "PENDING"
 
+@Volatile
+private var firstTokenResult: String = "PENDING"
+
 fun configureAppCheck(context: Context, intent: Intent?) {
     if (isProviderInstalled) return
     activeBuildMode = if (BuildConfig.DEBUG) "DEBUG" else "RELEASE"
@@ -62,6 +65,7 @@ fun configureAppCheck(context: Context, intent: Intent?) {
             )
             isProviderInstalled = true
             activeInitStatus = "OK"
+            captureFirstTokenAttempt()
             Log.d(TAG, "DebugAppCheckProviderFactory installed.")
         } else {
             // Clean up any leftover debug secret if this device upgraded from a Debug APK in place
@@ -84,6 +88,7 @@ fun configureAppCheck(context: Context, intent: Intent?) {
                     isProviderInstalled = true
                     activeProvider = "reCAPTCHA(${siteKey.take(8)}...)"
                     activeInitStatus = "OK"
+                    captureFirstTokenAttempt()
                     Log.d(TAG, "RecaptchaAppCheckProviderFactory installed.")
                 } else {
                     activeProvider = "reCAPTCHA(blank)"
@@ -102,7 +107,37 @@ fun configureAppCheck(context: Context, intent: Intent?) {
     }
 }
 
-suspend fun probeAppCheckToken(forceRefresh: Boolean = true): String {
+private fun captureFirstTokenAttempt() {
+    try {
+        FirebaseAppCheck.getInstance()
+            .getAppCheckToken(false)
+            .addOnSuccessListener { result ->
+                if (firstTokenResult == "PENDING") {
+                    val ttlSec = ((result.expireTimeMillis - System.currentTimeMillis()) / 1000L)
+                    firstTokenResult = "OK(ttl=${ttlSec}s)"
+                    Log.d(TAG, "First App Check token: $firstTokenResult")
+                }
+            }
+            .addOnFailureListener { e ->
+                if (firstTokenResult == "PENDING") {
+                    val type = e::class.simpleName ?: "Error"
+                    val msg = e.message?.replace("\n", " ")?.take(220).orEmpty()
+                    val cause = e.cause?.let { " cause=[${it::class.simpleName}: ${it.message?.replace("\n", " ")?.take(120)}]" }.orEmpty()
+                    firstTokenResult = "ERR[$type]: $msg$cause"
+                    Log.e(TAG, "First App Check token failed: $firstTokenResult", e)
+                }
+            }
+    } catch (e: Exception) {
+        if (firstTokenResult == "PENDING") {
+            val type = e::class.simpleName ?: "Error"
+            val msg = e.message?.replace("\n", " ")?.take(220).orEmpty()
+            firstTokenResult = "EXC[$type]: $msg"
+            Log.e(TAG, "First App Check token threw: $firstTokenResult", e)
+        }
+    }
+}
+
+suspend fun probeAppCheckToken(forceRefresh: Boolean = false): String {
     val header = "mode=$activeBuildMode | prov=$activeProvider | init=$activeInitStatus"
     val tokenResult = withTimeoutOrNull(8_000L) {
         suspendCancellableCoroutine { cont ->
@@ -112,25 +147,26 @@ suspend fun probeAppCheckToken(forceRefresh: Boolean = true): String {
                     .addOnSuccessListener { result ->
                         if (cont.isActive) {
                             val ttlSec = ((result.expireTimeMillis - System.currentTimeMillis()) / 1000L)
-                            cont.resume("token=OK(ttl=${ttlSec}s)")
+                            cont.resume("OK(ttl=${ttlSec}s)")
                         }
                     }
                     .addOnFailureListener { e ->
                         if (cont.isActive) {
                             val type = e::class.simpleName ?: "Error"
-                            val msg = e.message?.replace("\n", " ")?.take(220).orEmpty()
-                            cont.resume("token=ERR[$type]: $msg")
+                            val msg = e.message?.replace("\n", " ")?.take(160).orEmpty()
+                            cont.resume("ERR[$type]: $msg")
                         }
                     }
             } catch (e: Exception) {
                 if (cont.isActive) {
                     val type = e::class.simpleName ?: "Error"
-                    val msg = e.message?.replace("\n", " ")?.take(220).orEmpty()
-                    cont.resume("token=EXC[$type]: $msg")
+                    val msg = e.message?.replace("\n", " ")?.take(160).orEmpty()
+                    cont.resume("EXC[$type]: $msg")
                 }
             }
         }
-    } ?: "token=TIMEOUT(8s)"
-    Log.e(TAG, "AppCheck probe: $header | $tokenResult")
-    return "$header | $tokenResult"
+    } ?: "TIMEOUT(8s)"
+    val summary = "$header | first=$firstTokenResult | now=$tokenResult"
+    Log.e(TAG, "AppCheck probe: $summary")
+    return summary
 }
